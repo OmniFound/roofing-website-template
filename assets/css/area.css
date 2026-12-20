@@ -1,0 +1,176 @@
+/* ==========================================================================
+   Hartlemere Roofing: the Wexcombe area page only. Loaded after site.css,
+   which holds the split screen, the job tickets, rows, facts, towns,
+   reviews, questions and the quote form.
+
+   1. The first screen
+   2. The houses, oldest first
+   3. The map of Wexcombe
+   4. Jobs and the drive
+   5. Reviews, full width
+   6. The quote form
+   7. Motion
+   8. Small screens
+   ========================================================================== */
+
+/* 1. The first screen ------------------------------------------------------ */
+
+.area-hero { display: flex; flex-direction: column; gap: clamp(2.25rem, 4.5vh, 3.5rem); padding-top: clamp(2rem, 0.5rem + 5vh, 4.25rem); padding-bottom: clamp(1.75rem, 4vh, 2.75rem); }
+.area-hero__main { display: flex; flex-direction: column; align-items: flex-start; gap: 1.35rem; }
+.area-hero .breadcrumb { margin-bottom: 0.15rem; }
+.area-hero__lead { max-width: 34rem; font-size: 1.12em; line-height: 1.55; }
+.area-hero__actions { margin-top: 0.3rem; }
+.area-hero__rating { font-size: 0.97rem; font-weight: 500; }
+.area-hero__end { display: grid; gap: 1.4rem; margin-top: auto; }
+.area-hero__leak { font-size: 0.95rem; color: var(--lead-text); }
+.area-hero__leak a { color: var(--ink); font-weight: 500; white-space: nowrap; }
+
+@media (min-width: 1024px) {
+  .area-hero { min-height: calc(100vh - var(--header-h)); min-height: calc(100svh - var(--header-h)); }
+}
+
+/*
+  How far, how long, how often and how fast, as four figures in a grid of hairlines. The figure
+  comes first to the eye and the label under it: in the HTML the label comes first, as a list of
+  terms and answers should.
+*/
+.travel { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: 1px solid var(--line); }
+.travel > div { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 0.25rem; padding: 0.95rem 1rem 1rem 0; border-bottom: 1px solid var(--line); }
+.travel > div:nth-child(even) { padding-left: 1.25rem; border-left: 1px solid var(--line); }
+.travel dd {
+  font-family: var(--font-head); font-stretch: var(--wide); font-weight: 700;
+  font-size: clamp(1.3rem, 1.05rem + 0.75vw, 1.7rem); line-height: 1.1; letter-spacing: -0.02em;
+  color: var(--plum); font-variant-numeric: tabular-nums;
+}
+.travel dt { font-family: var(--font-head); font-stretch: var(--narrow); font-weight: 500; font-size: 1rem; line-height: 1.3; color: var(--lead-text); }
+
+/* 2. The houses, oldest first ---------------------------------------------- */
+
+/* The three kinds of house, in the order the town was built: the years on the left, in plum. */
+.eras { border-top: 1px solid var(--line); }
+.era { display: grid; grid-template-columns: 8.75rem minmax(0, 1fr); gap: 0.35rem 1.5rem; padding: 1.6rem 0 1.75rem; border-bottom: 1px solid var(--line); }
+.era__when { font-family: var(--font-head); font-stretch: var(--narrow); font-weight: 600; font-size: 1.2rem; line-height: 1.3; color: var(--plum); font-variant-numeric: tabular-nums; }
+.era__where { margin: 0.4rem 0 0.6rem; font-family: var(--font-head); font-stretch: var(--narrow); font-weight: 500; font-size: 1.04rem; line-height: 1.4; }
+.era__body > p:last-child { max-width: var(--measure); color: var(--lead-text); }
+
+.local__facts dt { color: var(--ink); }
+
+/* 3. The map of Wexcombe --------------------------------------------------- */
+
+/*
+  A line map drawn in the page: contours for the hill, grey blocks for the houses, ink for the
+  streets and a moss dot for each job. In the flow it is a square, cut from the middle of the
+  drawing. On the stage it fills the column, cut to fit like a photo (preserveAspectRatio="slice").
+  The job being read turns plum: assets/js/area.js adds .is-on to its street, dot and name.
+*/
+.shot--map { background: var(--paper); }
+.shot__map { position: relative; overflow: hidden; background: var(--paper); }
+.wexmap { display: block; width: 100%; height: auto; aspect-ratio: 1 / 1; overflow: hidden; }
+.split__stage .shot__map { position: absolute; inset: 0; }
+.split__stage .wexmap { position: absolute; inset: 0; height: 100%; aspect-ratio: auto; }
+.split__stage .shot--map { border-right: 1px solid var(--line); }
+
+.wexmap__ground { fill: var(--paper); }
+.wexmap__contour { fill: none; stroke: var(--lead); stroke-width: 1.2; opacity: 0.5; }
+.wexmap__field { fill: none; stroke: var(--lead); stroke-width: 1.4; stroke-dasharray: 1 7; stroke-linecap: round; }
+.wexmap__block { fill: none; stroke: rgba(140, 143, 138, 0.3); stroke-width: 12; }
+.wexmap__block--semi { stroke-width: 13; }
+.wexmap__lane { fill: none; stroke: var(--lead); stroke-width: 2; stroke-linecap: round; }
+.wexmap__street { fill: none; stroke: var(--ink); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.wexmap__road { fill: none; stroke: var(--ink); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+.wexmap__square { fill: var(--paper); stroke: var(--ink); stroke-width: 2.6; }
+.wexmap__church { fill: none; stroke: var(--ink); stroke-width: 3; }
+.wexmap__marks path { fill: none; stroke: var(--plum); stroke-width: 8; stroke-linecap: round; stroke-linejoin: round; opacity: 0; }
+
+.wexmap text {
+  font-family: var(--font-head); font-stretch: var(--narrow); font-weight: 500; font-size: 21px;
+  fill: var(--ink); paint-order: stroke; stroke: var(--paper); stroke-width: 6px; stroke-linejoin: round;
+}
+.wexmap .wexmap__label--main { font-weight: 600; font-size: 22px; letter-spacing: 0.01em; }
+.wexmap .wexmap__label--small { font-size: 17px; fill: var(--lead-text); }
+.wexmap .wexmap__label--edge { fill: var(--lead-text); }
+.wexmap .wexmap__to-town { font-weight: 700; font-size: 25px; }
+.wexmap .wexmap__to-line { fill: var(--lead-text); }
+.wexmap .wexmap__to-time { fill: var(--plum); font-weight: 600; }
+.wexmap__dot { fill: var(--moss); stroke: var(--paper); stroke-width: 3; }
+.wexmap__halo { fill: none; stroke: var(--plum); stroke-width: 2; opacity: 0; }
+.wexmap__north path { fill: none; stroke: var(--ink); stroke-width: 2; }
+.wexmap .wexmap__north text { font-size: 18px; font-weight: 600; }
+
+/* The job or the road being read: its street, dot and name in plum. */
+.wexmap__marks path.is-on, .wexmap__job.is-on .wexmap__halo { opacity: 1; }
+.wexmap__job.is-on .wexmap__dot { fill: var(--plum); }
+.wexmap text.is-on { fill: var(--plum); font-weight: 700; }
+.wexmap__to.is-on .wexmap__to-town { fill: var(--plum); }
+/* While one job is marked, the other dots step back. */
+.wexmap[data-mark] .wexmap__job:not(.is-on) .wexmap__dot { opacity: 0.45; }
+.wexmap[data-mark="all"] .wexmap__job .wexmap__dot { opacity: 1; }
+
+/* 4. Jobs and the drive ---------------------------------------------------- */
+
+.area-jobs .chapter__head { margin-bottom: clamp(1.25rem, 1rem + 1vw, 2rem); }
+/* On the wide screen each job is given room, so its street stays marked on the map a while. */
+@media (min-width: 1024px) {
+  .split.is-live .area-jobs .job { padding-block: 3rem; }
+}
+
+.nearby { margin-top: clamp(2.25rem, 1.75rem + 1.5vw, 3rem); }
+.nearby__title { margin-bottom: 0.65rem; font-family: var(--font-head); font-stretch: var(--narrow); font-weight: 500; font-size: 1.02rem; color: var(--lead-text); }
+
+/* 5. Reviews, full width --------------------------------------------------- */
+
+/* Two reviews from the town, side by side and set larger than on the home page, each tied to its street. */
+.area-reviews { padding: var(--chapter) var(--gutter); border-block: 1px solid var(--line); background: var(--limestone); }
+.area-reviews__head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 1rem 3rem; margin-bottom: clamp(2.5rem, 2rem + 2.5vw, 4.5rem); }
+.area-reviews__head p { max-width: 33rem; color: var(--lead-text); }
+.area-reviews__head p a { color: var(--ink); }
+.area-reviews__list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.area-reviews .review { gap: 2rem; }
+.area-reviews .review blockquote p { max-width: 30ch; font-size: clamp(1.25rem, 1rem + 0.85vw, 1.8rem); line-height: 1.38; letter-spacing: -0.01em; }
+
+/* 6. The quote form -------------------------------------------------------- */
+
+.field__note { font-size: 0.9rem; line-height: 1.4; color: var(--lead-text); }
+.quote__note { max-width: 30rem; color: var(--lead-text); }
+
+/* 7. Motion ---------------------------------------------------------------- */
+
+/* The marks on the map ease in. With reduced motion asked for, they change at once. */
+@media (prefers-reduced-motion: no-preference) {
+  .wexmap__marks path, .wexmap__halo, .wexmap__dot, .wexmap text { transition: opacity 0.3s ease, fill 0.3s ease; }
+}
+
+/* 8. Small screens --------------------------------------------------------- */
+
+/* On the narrower split screens the four figures are set a little smaller, so none breaks in two. */
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .travel dd { font-size: 1.3rem; }
+}
+
+@media (max-width: 1023px) {
+  .area-hero { gap: 2.5rem; padding-top: 2.25rem; }
+  .area-reviews__list { grid-template-columns: minmax(0, 1fr); }
+}
+
+/*
+  On a phone the photo comes first, then the heading and the two buttons, so both are in reach on
+  the first screen. The map is cut closer round the town, so its names stay readable.
+*/
+@media (max-width: 699px) {
+  .area-hero { padding-top: 1.4rem; gap: 2.25rem; }
+  .area-hero__main { gap: 1.1rem; }
+  .area-hero .breadcrumb { order: 0; }
+  .area-hero .h1 { order: 1; }
+  .area-hero__actions { order: 2; width: 100%; display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.6rem; margin-top: 0.15rem; }
+  .area-hero__lead { order: 3; font-size: 1.05em; }
+  .area-hero__rating { order: 4; }
+
+  .era { grid-template-columns: minmax(0, 1fr); padding: 1.3rem 0 1.4rem; }
+  .travel dd { font-size: 1.2rem; }
+
+  .split__flow .shot__map { aspect-ratio: 4 / 5; }
+  .split__flow .wexmap { position: absolute; left: -10.3%; top: -4%; width: 120.6%; max-width: none; aspect-ratio: 820 / 920; }
+  .wexmap text { font-size: 25px; }
+  .wexmap .wexmap__label--main { font-size: 25px; }
+  .wexmap .wexmap__to-town { font-size: 28px; }
+}

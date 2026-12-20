@@ -1,0 +1,221 @@
+/* ==========================================================================
+   Hartlemere Roofing: the about page only. Loaded after site.css, which holds
+   the split screen, the job tickets, the facts lists, the quote form and the rest.
+
+   1. The first screen
+   2. The story, as dates
+   3. The people and the team
+   4. How we work, in numbers
+   5. The photo with Colin's words
+   6. Guarantee and insurance
+   7. The yard
+   8. Motion
+   9. Small screens
+   ========================================================================== */
+
+/* 1. The first screen ------------------------------------------------------ */
+
+/*
+  On a wide screen the first section fills the right half of the first screen: the breadcrumb,
+  the heading and the answer at the top, and the firm's facts at the foot, level with the ticket
+  on the photo of the yard beside it.
+*/
+.about-hero {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 1.5rem;
+  padding-top: clamp(2rem, 0.5rem + 5vh, 4.5rem); padding-bottom: clamp(1.75rem, 4vh, 2.75rem);
+}
+.about-hero .h1 { max-width: 11em; }
+.about-hero__lead { max-width: 34rem; font-size: 1.12em; line-height: 1.55; }
+
+/* The firm at a glance: a short label, then the answer. */
+.glance { align-self: stretch; margin-top: 1rem; }
+.glance > div { grid-template-columns: 6.5rem minmax(0, 1fr); align-items: baseline; padding: 0.7rem 0 0.75rem; }
+.glance dd a { text-decoration-color: var(--lead); }
+
+@media (min-width: 1024px) {
+  .about-hero { min-height: calc(100vh - var(--header-h)); min-height: calc(100svh - var(--header-h)); }
+  .glance { margin-top: auto; }
+}
+
+/* 2. The story, as dates --------------------------------------------------- */
+
+/* The two paragraphs on why Colin started the firm are the main text here, so they stay in ink. */
+.story__head p { color: var(--ink); }
+
+/*
+  The dates, one to a row: the year in the left column, what happened on the right. Years are
+  right here, because it is a real sequence. On a wide screen the year being read turns plum and
+  a plum line runs beside it, where the photo meets the page.
+*/
+.timeline { border-top: 1px solid var(--line); }
+.timeline > li {
+  position: relative;
+  display: grid; grid-template-columns: 7rem minmax(0, 1fr); column-gap: 1.25rem; row-gap: 0.35rem;
+  padding: 1.4rem 0 1.5rem;
+  border-bottom: 1px solid var(--line);
+}
+.timeline > li > * { grid-column: 2; }
+.timeline > li > .timeline__year {
+  grid-column: 1; grid-row: 1 / span 2;
+  font-family: var(--font-head); font-stretch: var(--wide); font-weight: 700;
+  font-size: clamp(1.3rem, 1.15rem + 0.45vw, 1.6rem); line-height: 1.05; letter-spacing: -0.025em;
+  font-variant-numeric: tabular-nums;
+}
+.timeline > li > p:not(.timeline__year) { max-width: var(--measure); color: var(--lead-text); }
+
+/* The plum line beside the date, the person or the team whose photo is on the stage. */
+.split.is-live .timeline > li::before,
+.split.is-live .person::before,
+.split.is-live .crew::before {
+  content: ""; position: absolute; top: -1px; bottom: -1px; left: calc(-1 * var(--flow-pad)); width: 4px;
+  background: var(--plum); opacity: 0;
+}
+.split.is-live .timeline > li.is-current::before,
+.split.is-live .person.is-current::before,
+.split.is-live .crew.is-current::before { opacity: 1; }
+.split.is-live .timeline > li.is-current .timeline__year { color: var(--plum); }
+
+/* 3. The people and the team ----------------------------------------------- */
+
+.person { position: relative; padding: 2.25rem 0 2.5rem; border-top: 1px solid var(--line); }
+.person__head { display: grid; gap: 0.3rem; margin-bottom: 0.9rem; }
+.person__role { font-family: var(--font-head); font-stretch: var(--narrow); font-weight: 500; font-size: 1.06rem; line-height: 1.35; color: var(--lead-text); }
+.person > p { max-width: var(--measure); }
+
+/* A customer's words that name the person, set like the reviews on the home page but without the columns. */
+.say { display: grid; gap: 1rem; max-width: var(--measure); margin-top: 1.75rem; }
+.say blockquote { quotes: "\201C" "\201D"; }
+.say blockquote p { font-size: clamp(1.08rem, 1rem + 0.35vw, 1.28rem); line-height: 1.45; letter-spacing: -0.005em; text-indent: -0.42em; }
+.say blockquote p::before { content: open-quote; }
+.say blockquote p::after { content: close-quote; }
+.say figcaption { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.2rem 1rem; padding-top: 0.8rem; border-top: 1px solid var(--line); }
+.say__name { font-family: var(--font-head); font-stretch: var(--wide); font-weight: 700; font-size: 0.96rem; }
+.say__job { font-family: var(--font-head); font-stretch: var(--narrow); font-weight: 500; font-size: 1rem; color: var(--lead-text); }
+
+/* The nine roofers: a name, the job, and since when, one to a line. */
+.crew { position: relative; padding-top: 2.25rem; border-top: 1px solid var(--line); }
+.crew > p { max-width: var(--measure); margin-top: 0.9rem; color: var(--lead-text); }
+.crew__list { margin-top: 1.6rem; border-top: 1px solid var(--line); }
+.crew__list > div {
+  display: grid; grid-template-columns: minmax(8.5rem, 36%) minmax(0, 1fr) auto; align-items: baseline; gap: 0.2rem 1.25rem;
+  padding: 0.85rem 0 0.9rem;
+  border-bottom: 1px solid var(--line);
+}
+.crew__list dt { font-family: var(--font-head); font-stretch: var(--wide); font-weight: 700; font-size: 1.02rem; line-height: 1.3; letter-spacing: -0.01em; }
+.crew__list dd:nth-child(2):last-child { grid-column: 2 / -1; color: var(--lead-text); }
+.crew__since {
+  font-family: var(--font-head); font-stretch: var(--narrow); font-weight: 500; font-size: 1.02rem;
+  color: var(--plum); text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums;
+}
+.crew > .crew__note { margin-top: 1.25rem; }
+
+/* 4. How we work, in numbers ----------------------------------------------- */
+
+/*
+  A tally: each line is a real figure in plum, what it counts in Anybody condensed under it,
+  and what it means for you on the right. Separated by hairlines, never boxes.
+*/
+.tally { border-top: 1px solid var(--line); }
+.tally > div {
+  display: grid; grid-template-columns: minmax(9.5rem, 36%) minmax(0, 1fr); align-items: baseline; gap: 0.5rem 1.75rem;
+  padding: 1.3rem 0 1.4rem;
+  border-bottom: 1px solid var(--line);
+}
+.tally dt { display: flex; flex-direction: column; gap: 0.35rem; }
+.tally__n {
+  font-family: var(--font-head); font-stretch: var(--wide); font-weight: 700;
+  font-size: clamp(1.8rem, 1.45rem + 1vw, 2.4rem); line-height: 1; letter-spacing: -0.035em;
+  color: var(--plum); font-variant-numeric: tabular-nums;
+}
+.tally__unit { font-family: var(--font-head); font-stretch: var(--narrow); font-weight: 500; font-size: 1.04rem; line-height: 1.25; }
+.tally dd { max-width: var(--measure); color: var(--lead-text); }
+.tally dd a { color: var(--ink); font-weight: 500; white-space: nowrap; }
+.how__more { max-width: var(--measure); margin-top: 1.75rem; color: var(--lead-text); }
+.how__more a { color: var(--ink); font-weight: 500; }
+
+/* 5. The photo with Colin's words ------------------------------------------ */
+
+/* One big photo from edge to edge, with Colin's words on a limestone label at its foot. */
+.saying { height: clamp(28rem, 86vh, 54rem); overflow: hidden; background: var(--photo); }
+.saying picture, .saying img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.saying img { object-fit: cover; object-position: var(--focus, 50% 50%); }
+.saying__label {
+  position: absolute; left: var(--gutter); bottom: var(--gutter);
+  display: grid; gap: 0.75rem;
+  max-width: min(37rem, 100% - 2 * var(--gutter));
+  padding: 1.55rem 1.85rem 1.6rem;
+  background: var(--limestone);
+}
+.saying__quote { quotes: "\201C" "\201D"; }
+.saying__quote p {
+  font-family: var(--font-head); font-stretch: var(--wide); font-weight: 700;
+  font-size: clamp(1.2rem, 1rem + 0.8vw, 1.7rem); line-height: 1.16; letter-spacing: -0.022em;
+  text-indent: -0.45em; text-wrap: balance;
+}
+.saying__quote p::before { content: open-quote; }
+.saying__quote p::after { content: close-quote; }
+.saying__who { margin-top: 0.35rem; font-family: var(--font-head); font-stretch: var(--narrow); font-weight: 500; font-size: 1.06rem; }
+.saying__where { font-family: var(--font-head); font-stretch: var(--narrow); font-weight: 500; font-size: 0.98rem; color: var(--lead-text); }
+
+/* 6. Guarantee and insurance ----------------------------------------------- */
+
+/* Each promise opens with its figure in plum, then says what it covers in plain words. */
+.cover__list { border-top: 1px solid var(--line); }
+.cover__list li { display: grid; gap: 0.35rem; padding: 1.4rem 0 1.5rem; border-bottom: 1px solid var(--line); }
+.cover__figure {
+  font-family: var(--font-head); font-stretch: var(--wide); font-weight: 700;
+  font-size: clamp(1.45rem, 1.25rem + 0.6vw, 1.8rem); line-height: 1.1; letter-spacing: -0.03em;
+  color: var(--plum); font-variant-numeric: tabular-nums;
+}
+.cover__list p:not(.cover__figure) { max-width: var(--measure); margin-top: 0.2rem; color: var(--lead-text); }
+.cover__small { border-top: 0; }
+.cover__small dd { color: var(--lead-text); }
+
+/* 7. The yard -------------------------------------------------------------- */
+
+.yard__body { display: grid; gap: 1.1rem; max-width: var(--measure); }
+.yard__address {
+  font-family: var(--font-head); font-stretch: var(--wide); font-weight: 700;
+  font-size: 1.14rem; line-height: 1.4; letter-spacing: -0.012em;
+}
+.yard__body p { color: var(--lead-text); }
+.yard__body p a { color: var(--ink); }
+.yard__body p a[href^="tel:"] { font-weight: 500; white-space: nowrap; }
+
+/* 8. Motion ---------------------------------------------------------------- */
+
+/* The plum line and the year fade with the photo. With reduced motion asked for, they change at once. */
+@media (prefers-reduced-motion: no-preference) {
+  .split.is-live .timeline > li::before,
+  .split.is-live .person::before,
+  .split.is-live .crew::before { transition: opacity 0.45s ease; }
+  .timeline__year { transition: color 0.45s ease; }
+}
+
+/* 9. Small screens --------------------------------------------------------- */
+
+@media (max-width: 1023px) {
+  .about-hero { padding-top: 2.25rem; }
+}
+
+@media (max-width: 699px) {
+  .about-hero { gap: 1.25rem; padding-top: 1.6rem; }
+  .about-hero__lead { font-size: 1.05em; }
+  .glance { margin-top: 0.5rem; }
+  .glance > div { grid-template-columns: 5.25rem minmax(0, 1fr); gap: 1rem; padding: 0.75rem 0; }
+
+  .timeline > li { grid-template-columns: 4.6rem minmax(0, 1fr); column-gap: 0.85rem; }
+  .timeline > li > .timeline__year { font-size: 1.15rem; padding-top: 0.12rem; }
+
+  .crew__list > div { grid-template-columns: minmax(0, 1fr) auto; }
+  .crew__list dt { grid-column: 1; }
+  .crew__list dd { grid-column: 1; grid-row: 2; color: var(--lead-text); }
+  .crew__list .crew__since { grid-column: 2; grid-row: 1; }
+  .crew__list dd:nth-child(2):last-child { grid-column: 1 / -1; }
+
+  .tally > div { grid-template-columns: minmax(0, 1fr); gap: 0.6rem; padding: 1.2rem 0 1.3rem; }
+  .tally dt { flex-direction: row; align-items: baseline; flex-wrap: wrap; gap: 0.3rem 0.6rem; }
+
+  .saying { height: 78vh; height: 78svh; min-height: 26rem; }
+  .saying__label { left: 0.75rem; right: 0.75rem; bottom: 0.75rem; max-width: none; padding: 1.15rem 1.2rem 1.2rem; }
+}

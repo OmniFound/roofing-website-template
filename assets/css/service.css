@@ -1,0 +1,231 @@
+/* ==========================================================================
+   Hartlemere Roofing: the roof repairs page only. Loaded after site.css,
+   which holds the split screen, the job tickets, rows, steps, facts, tables,
+   reviews, questions and the quote form.
+
+   1. The first screen
+   2. Signs you need a repair
+   3. The price table, full width
+   4. The repair visit and bigger jobs
+   5. The guarantee, shown on the stage
+   6. Recent repairs and the job log
+   7. Reviews, full width
+   8. Areas and questions
+   9. Small screens
+   ========================================================================== */
+
+/* 1. The first screen ------------------------------------------------------ */
+
+/*
+  On a wide screen the first section fills the right half of the first screen: the breadcrumb,
+  heading, answer and actions at the top, and three common repairs with their prices at the foot.
+*/
+.svc-hero { display: flex; flex-direction: column; gap: clamp(2.25rem, 4.5vh, 3.5rem); padding-top: clamp(2rem, 0.5rem + 5vh, 4.25rem); padding-bottom: clamp(1.75rem, 4vh, 2.75rem); }
+.svc-hero__main { display: flex; flex-direction: column; align-items: flex-start; gap: 1.35rem; }
+.svc-hero .breadcrumb { margin-bottom: 0.15rem; }
+.svc-hero .h1 { max-width: 11em; }
+.svc-hero__answer { max-width: 33rem; font-size: 1.12em; line-height: 1.55; }
+.svc-hero__actions { margin-top: 0.3rem; }
+.svc-hero__rating { font-size: 0.97rem; font-weight: 500; }
+
+.svc-hero__end { display: grid; gap: 1.4rem; margin-top: auto; }
+
+/* Three repairs and their prices: the price guide on the first screen. The figures take the plum. */
+.svc-hero__prices-title { margin-bottom: 0.55rem; font-family: var(--font-head); font-stretch: var(--narrow); font-weight: 500; font-size: 1.02rem; line-height: 1.3; color: var(--lead-text); }
+.svc-hero__price-list { border-top: 1px solid var(--line); }
+.svc-hero__price-list li { display: flex; align-items: baseline; justify-content: space-between; gap: 0.4rem 1.5rem; padding: 0.7rem 0 0.72rem; border-bottom: 1px solid var(--line); line-height: 1.35; }
+.svc-hero__price-list strong {
+  flex: none;
+  font-family: var(--font-head); font-stretch: var(--narrow); font-weight: 600;
+  font-size: 1.14rem; color: var(--plum); white-space: nowrap; font-variant-numeric: tabular-nums;
+}
+.svc-hero__all { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.3rem 1.5rem; margin-top: 0.85rem; font-size: 0.95rem; }
+.svc-hero__all span { color: var(--lead-text); }
+.svc-hero__leak { font-size: 0.95rem; color: var(--lead-text); }
+.svc-hero__leak a { color: var(--ink); font-weight: 500; white-space: nowrap; }
+
+@media (min-width: 1024px) {
+  .svc-hero { min-height: calc(100vh - var(--header-h)); min-height: calc(100svh - var(--header-h)); }
+}
+
+/* 2. Signs you need a repair ----------------------------------------------- */
+
+/*
+  The rows from site.css, used for faults rather than services: the sign in people's words, a
+  starting price, then the usual cause with a moss mark and what we do about it. The rows are not
+  links, so pointing at one only shows its fault on the photo.
+*/
+.signs__list .row { padding: 1.45rem 0 1.55rem; }
+.sign .row__name { max-width: 22em; }
+.sign .row__about { max-width: 34rem; }
+.sign__cause { position: relative; margin: 0.2rem 0 0.4rem; padding-left: 1.1rem; font-family: var(--font-head); font-stretch: var(--narrow); font-weight: 500; font-size: 1.04rem; line-height: 1.35; color: var(--ink); }
+.sign__cause::before { content: ""; position: absolute; left: 0; top: 0.42em; width: 0.5rem; height: 0.5rem; background: var(--moss); }
+
+/* 3. The price table, full width ------------------------------------------- */
+
+/*
+  The prices break out of the split to the full width, on a paper band. The words sit over the left
+  half and the table over the right, so the band keeps the line of the split above and below it.
+*/
+.prices {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  padding-block: var(--chapter);
+  border-block: 1px solid var(--line);
+  background: var(--paper);
+  scroll-margin-top: var(--header-h);
+}
+.prices__text { display: flex; flex-direction: column; gap: 1.1rem; padding: 0 var(--flow-pad) 0 var(--gutter); }
+.prices__text > p { max-width: 31rem; color: var(--lead-text); }
+.prices__text > .prices__lead { font-size: 1.12em; line-height: 1.5; color: var(--ink); }
+.prices__inc { margin-top: 1.1rem; font-family: var(--font-head); font-stretch: var(--narrow); font-weight: 500; font-size: 1.02rem; color: var(--lead-text); }
+.prices__text .ticks { max-width: 31rem; }
+.prices__table { padding: 0 var(--gutter) 0 var(--flow-pad); }
+
+.price-table caption { margin-bottom: 1rem; }
+.price-table th, .price-table td { padding-block: 0.95rem; vertical-align: baseline; }
+.price-table tbody th { padding-right: 1.5rem; }
+.price-table__time { color: var(--lead-text); white-space: nowrap; }
+.price-table__price { text-align: right; white-space: nowrap; }
+.price-table tbody .price-table__price {
+  font-family: var(--font-head); font-stretch: var(--narrow); font-weight: 600;
+  font-size: 1.12rem; color: var(--plum); font-variant-numeric: tabular-nums;
+}
+/* The scaffold line is an extra, not a repair, so it is set quieter. */
+.price-table__extra th, .price-table tbody .price-table__extra .price-table__price { color: var(--lead-text); }
+.prices__note { max-width: 34rem; margin-top: 1.4rem; color: var(--lead-text); }
+.prices__note a { color: var(--ink); }
+
+/* 4. The repair visit and bigger jobs -------------------------------------- */
+
+/* When each step happens, as a short line with a moss mark. */
+.steps .visit__when { position: relative; margin-top: 0.3rem; padding-left: 1.1rem; font-family: var(--font-head); font-stretch: var(--narrow); font-weight: 500; font-size: 1.02rem; line-height: 1.4; color: var(--ink); }
+.steps .visit__when::before { content: ""; position: absolute; left: 0; top: 0.45em; width: 0.5rem; height: 0.5rem; background: var(--moss); }
+
+/* What happens if the job is bigger: four short promises in two columns, in the order they happen. */
+.bigger .chapter__head { margin-bottom: clamp(1.5rem, 1.2rem + 1vw, 2.25rem); }
+.bigger__list { counter-reset: bigger; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 clamp(1.25rem, 2.5vw, 2.5rem); }
+.bigger__list li {
+  counter-increment: bigger;
+  display: grid; gap: 0.55rem; align-content: start;
+  padding: 1rem 0 1.5rem;
+  border-top: 1px solid var(--line);
+  line-height: 1.5;
+}
+.bigger__list li::before {
+  content: counter(bigger);
+  font-family: var(--font-head); font-stretch: var(--wide); font-weight: 700;
+  font-size: 1.05rem; line-height: 1.2; color: var(--plum);
+}
+
+/* 5. The guarantee, shown on the stage ------------------------------------- */
+
+/*
+  A guarantee written out as a sheet of paper. In the flow it sits on a grey band, like a photo.
+  On the wide screen the script moves a copy onto the stage, where it stands in the middle of the
+  column, clear of the ticket at its foot.
+*/
+.shot--doc { display: flex; flex-direction: column; }
+.shot__doc { display: grid; place-items: center; padding: clamp(2.25rem, 1.5rem + 3vw, 3.75rem) 1.25rem; background: var(--photo); }
+.split__stage .shot__doc { position: absolute; inset: 0; padding: 2rem 2rem 7.5rem; }
+.split__stage .doc { width: min(28.5rem, 100%); padding: 1.9rem 2rem 1.75rem; font-size: 1rem; }
+
+.doc {
+  --mark-accent: var(--plum);
+  width: min(26rem, 100%);
+  padding: 1.5rem 1.6rem 1.4rem;
+  border: 1px solid rgba(140, 143, 138, 0.45);
+  background: var(--paper);
+  font-size: 0.95rem; line-height: 1.45;
+}
+.doc__head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem 1rem; padding-bottom: 1rem; border-bottom: 2px solid var(--ink); }
+.doc__firm { display: inline-flex; align-items: center; gap: 0.55rem; font-family: var(--font-head); font-stretch: var(--wide); font-weight: 700; font-size: 0.98rem; letter-spacing: -0.015em; }
+.doc__firm .logo__mark { width: 1.7rem; }
+.doc__kind { font-family: var(--font-head); font-stretch: var(--narrow); font-weight: 600; font-size: 1.02rem; color: var(--plum); }
+.doc__rows > div { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); gap: 1rem; padding: 0.6rem 0; border-bottom: 1px solid var(--line); }
+.doc__rows dt { font-family: var(--font-head); font-stretch: var(--narrow); font-weight: 500; color: var(--lead-text); }
+.doc__sign { margin-top: 1.5rem; color: var(--lead-text); font-size: 0.9rem; }
+.doc__name { display: block; width: fit-content; margin-top: 0.35rem; padding: 0.15rem 2.5rem 0.2rem 0; border-bottom: 1px solid var(--ink); font-family: var(--font-head); font-stretch: var(--wide); font-weight: 700; font-size: 1.02rem; color: var(--ink); letter-spacing: -0.01em; }
+
+.guarantee .facts { margin-top: 0.25rem; }
+
+/* 6. Recent repairs and the job log ---------------------------------------- */
+
+.recent .chapter__head { margin-bottom: clamp(1.25rem, 1rem + 1vw, 2rem); }
+/* With the photos on the stage, each job is given room to hold its photo a while. */
+@media (min-width: 1024px) {
+  .split.is-live .recent .job { padding-block: 3.25rem; }
+}
+
+.joblog { margin-top: clamp(2.5rem, 2rem + 1.5vw, 3.5rem); }
+.joblog__title { margin-bottom: 0.65rem; font-family: var(--font-head); font-stretch: var(--narrow); font-weight: 500; font-size: 1.02rem; color: var(--lead-text); }
+.joblog__list { border-top: 1px solid var(--line); }
+.joblog__list li { display: grid; grid-template-columns: 8.5rem minmax(0, 1fr); gap: 0.2rem 1.25rem; padding: 0.8rem 0 0.82rem; border-bottom: 1px solid var(--line); font-size: 0.98rem; line-height: 1.45; }
+.joblog__list time { font-family: var(--font-head); font-stretch: var(--narrow); font-weight: 500; font-size: 1.02rem; color: var(--lead-text); white-space: nowrap; }
+
+/* 7. Reviews, full width --------------------------------------------------- */
+
+.svc-reviews { padding: var(--chapter) var(--gutter); border-block: 1px solid var(--line); background: var(--limestone); }
+.svc-reviews__head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 1rem 3rem; margin-bottom: clamp(2.5rem, 2rem + 2.5vw, 4.5rem); }
+.svc-reviews__head .h2 { max-width: 13em; }
+.svc-reviews__head p { max-width: 31rem; color: var(--lead-text); }
+.svc-reviews__head p a { color: var(--ink); }
+
+/* 8. Areas and questions --------------------------------------------------- */
+
+.faq .chapter__head p a, .areas .chapter__head p a { white-space: nowrap; }
+
+/* Photos are often enough to say what is wrong: a short tip under the questions. */
+.photo-tip { max-width: var(--measure); margin-top: 2.25rem; }
+.photo-tip__title { font-family: var(--font-head); font-stretch: var(--wide); font-weight: 700; font-size: 1.08rem; line-height: 1.3; letter-spacing: -0.01em; }
+.photo-tip p { margin-top: 0.5rem; color: var(--lead-text); }
+.photo-tip a { color: var(--ink); font-weight: 500; }
+
+.quote__leak { max-width: 30rem; color: var(--lead-text); }
+
+/* 9. Small screens --------------------------------------------------------- */
+
+/* On the narrower split screens the hero's prices and the promises go one to a line. */
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .svc-hero__price-list li { flex-direction: column; gap: 0.1rem; }
+  .bigger__list { grid-template-columns: minmax(0, 1fr); }
+  .bigger__list li { grid-template-columns: 2rem minmax(0, 1fr); padding-bottom: 1.1rem; }
+  .price-table__time { white-space: normal; }
+}
+
+@media (max-width: 1023px) {
+  .svc-hero { gap: 2.5rem; padding-top: 2.25rem; }
+
+  .prices { grid-template-columns: minmax(0, 1fr); row-gap: 3rem; }
+  .prices__text, .prices__table { padding-inline: var(--gutter); }
+}
+
+/*
+  On a phone the photo comes first, then the heading and the two buttons, so both are in reach on
+  the first screen. The answer and the rating follow. The order in the HTML stays the same.
+*/
+@media (max-width: 699px) {
+  .svc-hero { padding-top: 1.4rem; gap: 2.25rem; }
+  .svc-hero__main { gap: 1.1rem; }
+  .svc-hero .breadcrumb { order: 0; }
+  .svc-hero .h1 { order: 1; }
+  .svc-hero__actions { order: 2; width: 100%; display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.6rem; margin-top: 0.15rem; }
+  .svc-hero__answer { order: 3; font-size: 1.05em; }
+  .svc-hero__rating { order: 4; }
+  .svc-hero__price-list li { flex-direction: column; gap: 0.1rem; }
+
+  .signs__list .row { grid-template-columns: minmax(0, 1fr); }
+  .sign .row__price { grid-column: 1; grid-row: auto; }
+
+  /* The table keeps its three columns at phone width: the time wraps and the price never does. */
+  .price-table th, .price-table td { padding-right: 0.75rem; }
+  .price-table__time { white-space: normal; font-size: 0.92rem; }
+  .price-table tbody .price-table__price { font-size: 1.02rem; }
+
+  .bigger__list { grid-template-columns: minmax(0, 1fr); }
+  .bigger__list li { grid-template-columns: 2rem minmax(0, 1fr); padding-bottom: 1.1rem; }
+
+  .doc { padding: 1.25rem 1.2rem 1.2rem; }
+  .doc__rows > div { grid-template-columns: 5.5rem minmax(0, 1fr); gap: 0.75rem; }
+
+  .joblog__list li { grid-template-columns: minmax(0, 1fr); }
+}

@@ -1,0 +1,987 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- SEO: the title leads with the service and the place, then the name of the firm. Keep it under about 60 characters. -->
+  <title>Roofers in Hartlemere, Shropshire | Hartlemere Roofing</title>
+
+  <!-- SEO: the description says who the firm is, where, since when, two prices and what happens first. About 150 characters. -->
+  <meta name="description" content="Family roofers in Hartlemere, Shropshire, since 1998. Repairs from £180 and new roofs from £6,000, with a free survey and a fixed written quote.">
+
+  <!-- SEO: one address for the home page, so links to it with tracking codes or without the final slash all count as one. -->
+  <link rel="canonical" href="https://hartlemereroofing.example/">
+
+  <!-- SEO: lets Google and AI answers show the large photo and a full text snippet. -->
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+
+  <!-- Sharing cards for social and messaging apps. -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Hartlemere Roofing">
+  <meta property="og:title" content="Roofers in Hartlemere, Shropshire | Hartlemere Roofing">
+  <meta property="og:description" content="A family firm of roofers in Hartlemere, Shropshire, since 1998. Roof repairs from £180 and new roofs from £6,000, with a free survey and a fixed written quote.">
+  <meta property="og:url" content="https://hartlemereroofing.example/">
+  <meta property="og:image" content="https://hartlemereroofing.example/assets/img/hero-roofers-1536.webp">
+  <meta property="og:image:width" content="1536">
+  <meta property="og:image:height" content="1024">
+  <meta property="og:image:alt" content="Two Hartlemere Roofing roofers fitting new slates on a house roof, with the town and green hills behind">
+  <meta property="og:locale" content="en_GB">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <!-- The browser bar takes the limestone of the page. -->
+  <meta name="theme-color" content="#ECE9E2">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23ECE9E2'/%3E%3Cpath d='M3 25 20 8' stroke='%231E1C22' stroke-width='3.4' fill='none'/%3E%3Cpath d='M29 25 12 8' stroke='%235A3F5E' stroke-width='3.4' fill='none'/%3E%3C/svg%3E">
+
+  <!-- Local: every phone number on the page is already a link, so phones are told not to guess at their own. -->
+  <meta name="format-detection" content="telephone=no">
+
+  <!--
+    Speed: the photo of the roofers is the largest thing on the first screen, so the browser is told
+    to fetch it first. On a wide screen it fills a column the full height of the screen, so it is
+    drawn about one and a half times as wide as the screen is high. On a phone it is a little over
+    half the height of the screen, so about 83vh wide.
+  -->
+  <link rel="preload" as="image" type="image/avif" fetchpriority="high"
+        imagesrcset="assets/img/hero-roofers-768.avif 768w, assets/img/hero-roofers-1536.avif 1536w"
+        imagesizes="(min-width: 1024px) calc(150vh - 108px), 83vh">
+
+  <!-- Speed: the fonts are files of this site, so no other server is asked. The main two are fetched early. Anybody comes as one variable file that covers both of its widths. font-display: swap shows text straight away. -->
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/anybody-latin.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/hanken-grotesk-latin.woff2" crossorigin>
+  <link rel="stylesheet" href="assets/fonts/fonts.css">
+
+  <link rel="stylesheet" href="assets/css/site.css">
+  <link rel="stylesheet" href="assets/css/home.css">
+
+  <!--
+    SEO: structured data. The home page is where a local firm describes itself: its name, address,
+    phone, opening hours, the towns it covers, who founded it and the services it sells. Every fact
+    matches what is visible on the page, and the name, address and phone are written the same way as
+    on the firm's Google Business Profile. The emergency line, with its longer hours, is a contact
+    point of its own. For a real firm, add the postcode, the map coordinates (geo), a logo file and a
+    sameAs link to the Google Business Profile.
+
+    There is no aggregateRating or review here on purpose. Google does not show stars for reviews
+    of a business that sit on that business's own website, so marking them up gains nothing.
+    The rating and the reviews stay on the page as plain text for people to read.
+  -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "RoofingContractor",
+        "@id": "https://hartlemereroofing.example/#business",
+        "name": "Hartlemere Roofing",
+        "url": "https://hartlemereroofing.example/",
+        "image": "https://hartlemereroofing.example/assets/img/hero-roofers-1536.webp",
+        "description": "Hartlemere Roofing is a family firm of roofers in Hartlemere, Shropshire, and has repaired and replaced roofs in the town and within about 15 miles of it since 1998.",
+        "telephone": "+44 1632 960456",
+        "email": "hello@hartlemereroofing.example",
+        "foundingDate": "1998",
+        "founder": { "@type": "Person", "name": "Colin Ashdown" },
+        "priceRange": "££",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Unit 4, Kiln Lane Yard",
+          "addressLocality": "Hartlemere",
+          "addressRegion": "Shropshire",
+          "addressCountry": "GB"
+        },
+        "areaServed": [
+          { "@type": "Place", "name": "Hartlemere" },
+          { "@type": "Place", "name": "Stoke Farley" },
+          { "@type": "Place", "name": "Wexcombe" },
+          { "@type": "Place", "name": "Penhallow Green" },
+          { "@type": "Place", "name": "Little Averham" },
+          { "@type": "Place", "name": "Brindle Heath" },
+          { "@type": "Place", "name": "Coldmarsh" },
+          { "@type": "Place", "name": "Otterby" }
+        ],
+        "openingHoursSpecification": [
+          {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+            "opens": "07:00",
+            "closes": "18:00"
+          },
+          {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": "Saturday",
+            "opens": "08:00",
+            "closes": "13:00"
+          }
+        ],
+        "contactPoint": {
+          "@type": "ContactPoint",
+          "contactType": "Leaks and storm damage",
+          "telephone": "+44 1632 960456",
+          "hoursAvailable": {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+            "opens": "07:00",
+            "closes": "21:00"
+          }
+        },
+        "hasOfferCatalog": {
+          "@type": "OfferCatalog",
+          "name": "Roofing services",
+          "itemListElement": [
+            {
+              "@type": "Offer",
+              "itemOffered": { "@type": "Service", "name": "Roof repairs", "url": "https://hartlemereroofing.example/roof-repairs" },
+              "priceSpecification": { "@type": "PriceSpecification", "minPrice": 180, "priceCurrency": "GBP" }
+            },
+            {
+              "@type": "Offer",
+              "itemOffered": { "@type": "Service", "name": "New roofs", "url": "https://hartlemereroofing.example/new-roofs" },
+              "priceSpecification": { "@type": "PriceSpecification", "minPrice": 6000, "priceCurrency": "GBP" }
+            },
+            {
+              "@type": "Offer",
+              "itemOffered": { "@type": "Service", "name": "Flat roofs", "url": "https://hartlemereroofing.example/flat-roofs" },
+              "priceSpecification": { "@type": "PriceSpecification", "minPrice": 1900, "priceCurrency": "GBP" }
+            },
+            {
+              "@type": "Offer",
+              "itemOffered": { "@type": "Service", "name": "Chimneys and leadwork", "url": "https://hartlemereroofing.example/chimneys-and-leadwork" },
+              "priceSpecification": { "@type": "PriceSpecification", "minPrice": 650, "priceCurrency": "GBP" }
+            },
+            {
+              "@type": "Offer",
+              "itemOffered": { "@type": "Service", "name": "Gutters and fascias", "url": "https://hartlemereroofing.example/gutters-and-fascias" },
+              "priceSpecification": { "@type": "PriceSpecification", "minPrice": 650, "priceCurrency": "GBP" }
+            },
+            {
+              "@type": "Offer",
+              "itemOffered": { "@type": "Service", "name": "Emergency roof repairs", "url": "https://hartlemereroofing.example/emergency-roof-repairs" },
+              "priceSpecification": { "@type": "PriceSpecification", "minPrice": 180, "priceCurrency": "GBP" }
+            }
+          ]
+        }
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://hartlemereroofing.example/#website",
+        "name": "Hartlemere Roofing",
+        "url": "https://hartlemereroofing.example/",
+        "inLanguage": "en-GB",
+        "publisher": { "@id": "https://hartlemereroofing.example/#business" }
+      }
+    ]
+  }
+  </script>
+
+  <!--
+    SEO: the same five questions and answers that are visible lower down the page, word for word.
+    Google now shows these as a rich result for very few sites, but the data still tells search
+    engines and AI assistants exactly which answer belongs to which question.
+  -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "@id": "https://hartlemereroofing.example/#questions",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How much does a new roof cost?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "A new roof for a three-bedroom semi usually costs £7,500 to £11,000. The price depends on the size of the roof, the slate or tile you choose and how much of the timber underneath needs replacing. Our guide to what a new roof costs goes through each part of the price."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How quickly can you come out?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "For a leak or storm damage we aim to be with you the same day, and we answer the phone from 7am to 9pm every day. For work that can wait, we normally survey the roof within three working days of your call."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is the quote free, and is the price fixed?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes, the survey and the quote are free, and the price on the written quote is the price you pay. If we uncover something hidden once the roof is open, such as rotten timber, we stop, send you photos and agree any extra cost with you before we carry on."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What does the guarantee cover?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "The guarantee covers our workmanship and the materials we fit, for 10 years on a new roof and 2 years on a repair. If the work fails in that time, we come back and put it right at no charge. It is a written guarantee, and it does not cover damage from storms or from other trades working on the roof."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Which areas do you cover?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "We cover Hartlemere and the towns within about 15 miles: Stoke Farley, Wexcombe, Penhallow Green, Little Averham, Brindle Heath, Coldmarsh and Otterby. If you live between them or just beyond, call 01632 960 456 and we will tell you straight away whether we can come."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+
+<body>
+  <a class="skip-link" href="#main">Skip to the main content</a>
+
+  <header class="site-header" data-header>
+    <a class="logo" href="index.html" aria-label="Hartlemere Roofing home">
+      <!-- The mark: a roof ridge drawn from two crossing strokes, like a pair of rafters. -->
+      <svg class="logo__mark" viewBox="0 0 32 22" width="32" height="22" aria-hidden="true" focusable="false"><path d="M2 20 19 3"/><path class="logo__accent" d="M30 20 13 3"/></svg>
+      <span>Hartlemere Roofing</span>
+    </a>
+
+    <!-- SEO: plain text links to the main sections of the site, in the HTML, on every page. -->
+    <nav class="nav" id="site-nav" aria-label="Main">
+      <ul role="list">
+        <li><a href="roof-repairs.html">Roofing services</a></li>
+        <li><a href="roofers-wexcombe.html">Areas we cover</a></li>
+        <li><a href="our-work.html">Our work</a></li>
+        <li><a href="reviews.html">Reviews</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+
+    <div class="site-header__actions">
+      <!-- Local: the phone number is text and a tel: link, the same on every page. -->
+      <a class="site-header__phone" href="tel:+441632960456">01632 960 456</a>
+      <a class="button button--small site-header__quote" href="#quote">Get a free quote</a>
+      <!-- Without the script this link jumps to the same links in the footer. With it, it opens the menu. -->
+      <a class="menu-button" href="#footer-links" aria-controls="site-nav" data-menu>Menu</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <!--
+      The split screen. On a wide screen the stage on the left is a full-height photo that stays in
+      place, and the sections scroll past it on the right. Each section names its photo with
+      data-shot, and the script swaps the stage to it as the section reaches the middle of the screen.
+      Without the script the stage keeps the first photo, and each section shows its own photo.
+    -->
+    <div class="split" data-split>
+      <div class="split__stage" data-stage>
+        <!--
+          Images: real width and height on every image so nothing jumps while loading, AVIF first,
+          then WebP, and alt text that says what is in the picture. This one loads straight away
+          (fetchpriority="high"). Every image below it waits until it is near the screen.
+          --focus is the point of the photo to keep in view when it is cropped to fill a tall column.
+          Local: every photo has a job ticket: what the job was, the street and town, the month, and the days on site.
+        -->
+        <figure class="shot" id="shot-hero" style="--focus: 86% 50%">
+          <picture>
+            <source type="image/avif" srcset="assets/img/hero-roofers-768.avif 768w, assets/img/hero-roofers-1536.avif 1536w" sizes="(min-width: 1024px) calc(150vh - 108px), 83vh">
+            <source type="image/webp" srcset="assets/img/hero-roofers-768.webp 768w, assets/img/hero-roofers-1536.webp 1536w" sizes="(min-width: 1024px) calc(150vh - 108px), 83vh">
+            <img src="assets/img/hero-roofers-1536.webp" width="1536" height="1024" alt="Two Hartlemere Roofing roofers in hard hats fitting new slates on a house roof on Castle Hill, with the rooftops of the town and green hills behind" fetchpriority="high" decoding="async">
+          </picture>
+          <figcaption class="ticket">
+            <span class="ticket__work">Slate re-roof</span>
+            <span class="ticket__when"><time datetime="2026-07">July 2026</time></span>
+            <span class="ticket__where">Castle Hill, Hartlemere</span>
+            <span class="ticket__days">11 days on site</span>
+          </figcaption>
+        </figure>
+      </div>
+
+      <div class="split__flow">
+        <!--
+          The first screen answers three questions: what do they do, where, and how do I reach them.
+          Nothing on it moves or fades in, so the heading and the photo show as soon as they arrive.
+        -->
+        <section class="chapter hero" data-shot="shot-hero" aria-labelledby="hero-heading">
+          <div class="hero__main">
+            <!-- SEO: one H1, and it names the service and the place people search for. -->
+            <h1 class="h1" id="hero-heading">Roofers in Hartlemere, Shropshire</h1>
+
+            <!-- SEO: a two-sentence answer: who the firm is, where, since when and how it works. AI answers lift these lines. -->
+            <p class="hero__answer">Hartlemere Roofing is a family firm of roofers in Hartlemere, Shropshire, and has repaired and replaced roofs in the town and within about 15 miles of it since 1998. Our own nine roofers do every job, at a price fixed in writing after a free survey.</p>
+
+            <!-- SEO: two prices as text. People search for what a roof costs, and so do AI assistants. -->
+            <p class="hero__price">Repairs from <strong>£180</strong>, new roofs from <strong>£6,000</strong></p>
+
+            <!-- Local: the two things to do, side by side. The phone number is written out, so it can be read as well as tapped. -->
+            <p class="actions hero__actions" data-callbar-hide>
+              <a class="button" href="#quote">Get a free quote</a>
+              <a class="button button--line" href="tel:+441632960456">Call 01632 960 456</a>
+            </p>
+
+            <!-- SEO: the rating as plain text a search engine or an AI answer can quote. -->
+            <p class="hero__rating"><a href="#reviews">Rated 4.9 out of 5 from 318 Google reviews</a></p>
+          </div>
+
+          <div class="hero__end">
+            <ul class="ticks ticks--row" role="list">
+              <li>Family firm since 1998</li>
+              <li>Our own roofers, no subcontractors</li>
+              <li>Written guarantee on every job</li>
+            </ul>
+            <!-- Local: the emergency line, as a calm line of text and a link that dials. -->
+            <p class="hero__leak">Roof leaking now? Call <a href="tel:+441632960456">01632 960 456</a>, we answer 7am to 9pm every day.</p>
+          </div>
+        </section>
+
+        <!--
+          SEO: the six services, each one a link with the name of the service as the link text.
+          These links tell search engines which pages are the main pages of the site.
+          Local: a "from" price on every row. People search for prices, and so do AI assistants.
+          On a wide screen, pointing at a row shows a job of that kind on the photo beside it.
+        -->
+        <section class="chapter services" id="services" data-shot="shot-services" aria-labelledby="services-heading">
+          <figure class="shot" id="shot-services">
+            <picture>
+              <source type="image/avif" srcset="assets/img/service-repairs-768.avif 768w, assets/img/service-repairs-1536.avif 1536w" sizes="(min-width: 1024px) 50vw, 100vw">
+              <source type="image/webp" srcset="assets/img/service-repairs-768.webp 768w, assets/img/service-repairs-1536.webp 1536w" sizes="(min-width: 1024px) 50vw, 100vw">
+              <img src="assets/img/service-repairs-1536.webp" width="1536" height="1024" alt="A roofer's gloved hands sliding a new slate into a gap in an old slate roof, with a slater's hammer beside it" loading="lazy" decoding="async">
+            </picture>
+            <figcaption class="ticket">
+              <span class="ticket__work">Two slipped slates refitted</span>
+              <span class="ticket__when"><time datetime="2026-11">November 2026</time></span>
+              <span class="ticket__where">Bell Lane, Wexcombe</span>
+              <span class="ticket__days">Half a day on site</span>
+            </figcaption>
+          </figure>
+
+          <div class="chapter__head">
+            <h2 class="h2" id="services-heading">Roofing services, with prices</h2>
+            <p>Six kinds of work cover almost everything we are asked to do. Each has its own page with what is involved and what it usually costs.</p>
+          </div>
+
+          <ul class="rows" role="list">
+            <li class="row" data-peek="shot-services">
+              <h3 class="h3 row__name"><a class="row__link" href="roof-repairs.html">Roof repairs</a></h3>
+              <p class="row__price">From <strong>£180</strong></p>
+              <p class="row__about">Slipped slates, cracked tiles, ridges, leaks and storm damage.</p>
+            </li>
+            <li class="row" data-peek="shot-new-roofs">
+              <h3 class="h3 row__name"><a class="row__link" href="new-roofs.html">New roofs</a></h3>
+              <p class="row__price">From <strong>£6,000</strong></p>
+              <p class="row__about">A full strip and re-roof in slate or tile, with new felt and battens.</p>
+            </li>
+            <li class="row" data-peek="shot-flat-roofs">
+              <h3 class="h3 row__name"><a class="row__link" href="flat-roofs.html">Flat roofs</a></h3>
+              <p class="row__price">From <strong>£1,900</strong></p>
+              <p class="row__about">New flat roofs for extensions, garages and dormers, laid in one piece.</p>
+            </li>
+            <li class="row" data-peek="shot-chimneys">
+              <h3 class="h3 row__name"><a class="row__link" href="chimneys-and-leadwork.html">Chimneys and leadwork</a></h3>
+              <p class="row__price">From <strong>£650</strong></p>
+              <p class="row__about">Repointing, new lead flashings, valleys and chimney pots.</p>
+            </li>
+            <li class="row" data-peek="shot-gutters">
+              <h3 class="h3 row__name"><a class="row__link" href="gutters-and-fascias.html">Gutters and fascias</a></h3>
+              <p class="row__price">From <strong>£650</strong></p>
+              <p class="row__about">New gutters, downpipes, fascias and soffits.</p>
+            </li>
+            <li class="row" data-peek="shot-emergency">
+              <h3 class="h3 row__name"><a class="row__link" href="emergency-roof-repairs.html">Emergency roof repairs</a></h3>
+              <p class="row__price">From <strong>£180</strong></p>
+              <p class="row__about">Made safe and watertight the same day wherever we can.</p>
+            </li>
+          </ul>
+
+          <!--
+            Speed: the photos the service rows show on a wide screen. A <template> is never drawn and
+            downloads nothing, so these only load if someone points at the list.
+          -->
+          <template data-shots>
+            <figure class="shot" id="shot-new-roofs" style="--focus: 55% 50%">
+              <picture>
+                <source type="image/avif" srcset="assets/img/service-new-roof-768.avif 768w, assets/img/service-new-roof-1536.avif 1536w" sizes="50vw">
+                <source type="image/webp" srcset="assets/img/service-new-roof-768.webp 768w, assets/img/service-new-roof-1536.webp 1536w" sizes="50vw">
+                <img src="assets/img/service-new-roof-1536.webp" width="1536" height="1024" alt="A roof stripped and fitted with new felt and battens, with stacks of clay tiles set out ready to lay" loading="lazy" decoding="async">
+              </picture>
+              <figcaption class="ticket">
+                <span class="ticket__work">New felt, battens and clay tiles</span>
+                <span class="ticket__when"><time datetime="2026-10">October 2026</time></span>
+                <span class="ticket__where">Hollins Way, Otterby</span>
+                <span class="ticket__days">8 days on site</span>
+              </figcaption>
+            </figure>
+            <figure class="shot" id="shot-flat-roofs" style="--focus: 55% 50%">
+              <picture>
+                <source type="image/avif" srcset="assets/img/service-flat-roof-768.avif 768w, assets/img/service-flat-roof-1536.avif 1536w" sizes="50vw">
+                <source type="image/webp" srcset="assets/img/service-flat-roof-768.webp 768w, assets/img/service-flat-roof-1536.webp 1536w" sizes="50vw">
+                <img src="assets/img/service-flat-roof-1536.webp" width="1536" height="1024" alt="A new flat roof with a glass roof lantern on a brick extension, seen from an upstairs window" loading="lazy" decoding="async">
+              </picture>
+              <figcaption class="ticket">
+                <span class="ticket__work">Rubber flat roof and roof lantern</span>
+                <span class="ticket__when"><time datetime="2026-08">August 2026</time></span>
+                <span class="ticket__where">Beech Grove, Penhallow Green</span>
+                <span class="ticket__days">3 days on site</span>
+              </figcaption>
+            </figure>
+            <figure class="shot" id="shot-chimneys" style="--focus: 46% 50%">
+              <picture>
+                <source type="image/avif" srcset="assets/img/service-chimney-768.avif 768w, assets/img/service-chimney-1536.avif 1536w" sizes="50vw">
+                <source type="image/webp" srcset="assets/img/service-chimney-768.webp 768w, assets/img/service-chimney-1536.webp 1536w" sizes="50vw">
+                <img src="assets/img/service-chimney-1536.webp" width="1536" height="1024" alt="A repointed brick chimney with two clay pots and new stepped lead flashing on a slate roof" loading="lazy" decoding="async">
+              </picture>
+              <figcaption class="ticket">
+                <span class="ticket__work">Chimney repointed, new lead</span>
+                <span class="ticket__when"><time datetime="2026-05">May 2026</time></span>
+                <span class="ticket__where">Tanners Row, Wexcombe</span>
+                <span class="ticket__days">3 days on site</span>
+              </figcaption>
+            </figure>
+            <figure class="shot" id="shot-gutters" style="--focus: 38% 50%">
+              <picture>
+                <source type="image/avif" srcset="assets/img/service-gutters-768.avif 768w, assets/img/service-gutters-1536.avif 1536w" sizes="50vw">
+                <source type="image/webp" srcset="assets/img/service-gutters-768.webp 768w, assets/img/service-gutters-1536.webp 1536w" sizes="50vw">
+                <img src="assets/img/service-gutters-1536.webp" width="1536" height="1024" alt="New black gutters and a downpipe on white fascias along a brick house, with a ladder against the wall" loading="lazy" decoding="async">
+              </picture>
+              <figcaption class="ticket">
+                <span class="ticket__work">New gutters and downpipes</span>
+                <span class="ticket__when"><time datetime="2026-09">September 2026</time></span>
+                <span class="ticket__where">Meadow Close, Stoke Farley</span>
+                <span class="ticket__days">1 day on site</span>
+              </figcaption>
+            </figure>
+            <figure class="shot" id="shot-emergency" style="--focus: 52% 50%">
+              <picture>
+                <source type="image/avif" srcset="assets/img/service-emergency-768.avif 768w, assets/img/service-emergency-1536.avif 1536w" sizes="50vw">
+                <source type="image/webp" srcset="assets/img/service-emergency-768.webp 768w, assets/img/service-emergency-1536.webp 1536w" sizes="50vw">
+                <img src="assets/img/service-emergency-1536.webp" width="1536" height="1024" alt="A blue tarpaulin battened over a hole in a wet clay tile roof under storm clouds" loading="lazy" decoding="async">
+              </picture>
+              <figcaption class="ticket">
+                <span class="ticket__work">Storm damage made watertight</span>
+                <span class="ticket__when"><time datetime="2026-11">November 2026</time></span>
+                <span class="ticket__where">Brook Street, Brindle Heath</span>
+                <span class="ticket__days">Same day, 3 hours</span>
+              </figcaption>
+            </figure>
+          </template>
+        </section>
+
+        <!--
+          Local: four finished jobs, each with the street, the town, the month, what we used, how long
+          we were on site and the price band. This is the proof that the firm works where it says it
+          does, and it gives search engines place names tied to real work.
+        -->
+        <section class="chapter work" id="work" data-shot="shot-job-mill-street" aria-labelledby="work-heading">
+          <div class="chapter__head">
+            <h2 class="h2" id="work-heading">Recent work</h2>
+            <!-- SEO: a link in the body copy to the page with every job, with words that say where it goes. -->
+            <p>Four roofs from this year, in the order we did them. Every job goes in our log with the street, the month, what we used and how long we were there. <a class="link" href="our-work.html">See more of our work</a></p>
+          </div>
+
+          <ul class="jobs" role="list">
+            <li class="job" data-shot="shot-job-mill-street">
+              <figure class="shot" id="shot-job-mill-street">
+                <picture>
+                  <source type="image/avif" srcset="assets/img/work-slate-terrace-768.avif 768w, assets/img/work-slate-terrace-1536.avif 1536w" sizes="(min-width: 1024px) 50vw, 100vw">
+                  <source type="image/webp" srcset="assets/img/work-slate-terrace-768.webp 768w, assets/img/work-slate-terrace-1536.webp 1536w" sizes="(min-width: 1024px) 50vw, 100vw">
+                  <img src="assets/img/work-slate-terrace-1536.webp" width="1536" height="1024" alt="A red brick mid-terrace house on Mill Street with a new dark slate roof between two older, mossy roofs" loading="lazy" decoding="async">
+                </picture>
+                <figcaption class="ticket">
+                  <span class="ticket__work">Slate re-roof</span>
+                  <span class="ticket__when"><time datetime="2026-03">March 2026</time></span>
+                  <span class="ticket__where">Mill Street, Wexcombe</span>
+                  <span class="ticket__days">9 days on site</span>
+                </figcaption>
+              </figure>
+              <div class="job__head">
+                <p class="job__where">Mill Street, Wexcombe</p>
+                <p class="job__when"><time datetime="2026-03">March 2026</time></p>
+                <h3 class="h3 job__title">Slate re-roof on a mid-terrace</h3>
+              </div>
+              <p class="job__about">Stripped to the rafters and re-slated, with new lead around both chimneys.</p>
+              <dl class="job__facts">
+                <div><dt>Materials</dt><dd>Natural slate, breathable felt, new battens and lead</dd></div>
+                <div><dt>On site</dt><dd>9 working days</dd></div>
+                <div class="job__price"><dt>Price band</dt><dd>£9,000 to £11,000</dd></div>
+              </dl>
+            </li>
+
+            <li class="job" data-shot="shot-job-church-lane">
+              <figure class="shot" id="shot-job-church-lane" style="--focus: 58% 50%">
+                <picture>
+                  <source type="image/avif" srcset="assets/img/work-tile-cottage-768.avif 768w, assets/img/work-tile-cottage-1536.avif 1536w" sizes="(min-width: 1024px) 50vw, 100vw">
+                  <source type="image/webp" srcset="assets/img/work-tile-cottage-768.webp 768w, assets/img/work-tile-cottage-1536.webp 1536w" sizes="(min-width: 1024px) 50vw, 100vw">
+                  <img src="assets/img/work-tile-cottage-1536.webp" width="1536" height="1024" alt="A stone cottage on Church Lane with a new red clay tile roof and roses beside the door" loading="lazy" decoding="async">
+                </picture>
+                <figcaption class="ticket">
+                  <span class="ticket__work">Clay tile re-roof</span>
+                  <span class="ticket__when"><time datetime="2026-06">June 2026</time></span>
+                  <span class="ticket__where">Church Lane, Little Averham</span>
+                  <span class="ticket__days">6 days on site</span>
+                </figcaption>
+              </figure>
+              <div class="job__head">
+                <p class="job__where">Church Lane, Little Averham</p>
+                <p class="job__when"><time datetime="2026-06">June 2026</time></p>
+                <h3 class="h3 job__title">Clay tile re-roof on a stone cottage</h3>
+              </div>
+              <p class="job__about">New felt, battens and clay tiles, with the old ridge tiles cleaned and bedded back on.</p>
+              <dl class="job__facts">
+                <div><dt>Materials</dt><dd>Clay plain tiles, breathable felt, new battens</dd></div>
+                <div><dt>On site</dt><dd>6 working days</dd></div>
+                <div class="job__price"><dt>Price band</dt><dd>£8,000 to £10,000</dd></div>
+              </dl>
+            </li>
+
+            <li class="job" data-shot="shot-job-orchard-road">
+              <figure class="shot" id="shot-job-orchard-road" style="--focus: 45% 50%">
+                <picture>
+                  <source type="image/avif" srcset="assets/img/work-flat-extension-768.avif 768w, assets/img/work-flat-extension-1536.avif 1536w" sizes="(min-width: 1024px) 50vw, 100vw">
+                  <source type="image/webp" srcset="assets/img/work-flat-extension-768.webp 768w, assets/img/work-flat-extension-1536.webp 1536w" sizes="(min-width: 1024px) 50vw, 100vw">
+                  <img src="assets/img/work-flat-extension-1536.webp" width="1536" height="1024" alt="The back of a brick house on Orchard Road with a new flat-roofed kitchen extension and glazed doors onto the garden" loading="lazy" decoding="async">
+                </picture>
+                <figcaption class="ticket">
+                  <span class="ticket__work">Flat roof on an extension</span>
+                  <span class="ticket__when"><time datetime="2026-09">September 2026</time></span>
+                  <span class="ticket__where">Orchard Road, Stoke Farley</span>
+                  <span class="ticket__days">2 days on site</span>
+                </figcaption>
+              </figure>
+              <div class="job__head">
+                <p class="job__where">Orchard Road, Stoke Farley</p>
+                <p class="job__when"><time datetime="2026-09">September 2026</time></p>
+                <h3 class="h3 job__title">Flat roof on a kitchen extension</h3>
+              </div>
+              <p class="job__about">Old felt stripped and a rubber membrane laid in one piece, with new trims round the edges.</p>
+              <dl class="job__facts">
+                <div><dt>Materials</dt><dd>Rubber membrane, new deck boards, edge trims</dd></div>
+                <div><dt>On site</dt><dd>2 days</dd></div>
+                <div class="job__price"><dt>Price band</dt><dd>£1,900 to £2,800</dd></div>
+              </dl>
+            </li>
+
+            <li class="job" data-shot="shot-job-linden-avenue">
+              <figure class="shot" id="shot-job-linden-avenue" style="--focus: 45% 50%">
+                <picture>
+                  <source type="image/avif" srcset="assets/img/reroof-scaffold-768.avif 768w, assets/img/reroof-scaffold-1536.avif 1536w" sizes="(min-width: 1024px) 50vw, 100vw">
+                  <source type="image/webp" srcset="assets/img/reroof-scaffold-768.webp 768w, assets/img/reroof-scaffold-1536.webp 1536w" sizes="(min-width: 1024px) 50vw, 100vw">
+                  <img src="assets/img/reroof-scaffold-1536.webp" width="1536" height="1024" alt="A roofer fixing battens over new felt on a semi-detached house on Linden Avenue, with scaffolding round the roof and tiles stacked on the boards" loading="lazy" decoding="async">
+                </picture>
+                <figcaption class="ticket">
+                  <span class="ticket__work">Tile re-roof</span>
+                  <span class="ticket__when"><time datetime="2026-10">October 2026</time></span>
+                  <span class="ticket__where">Linden Avenue, Coldmarsh</span>
+                  <span class="ticket__days">6 days on site</span>
+                </figcaption>
+              </figure>
+              <div class="job__head">
+                <p class="job__where">Linden Avenue, Coldmarsh</p>
+                <p class="job__when"><time datetime="2026-10">October 2026</time></p>
+                <h3 class="h3 job__title">Tile re-roof on a 1950s semi</h3>
+              </div>
+              <p class="job__about">Old tiles and felt stripped, new battens and tiles laid, and a dry ridge fitted that needs no mortar.</p>
+              <dl class="job__facts">
+                <div><dt>Materials</dt><dd>Concrete tiles, breathable felt, dry ridge and verge</dd></div>
+                <div><dt>On site</dt><dd>6 working days</dd></div>
+                <div class="job__price"><dt>Price band</dt><dd>£7,500 to £9,000</dd></div>
+              </dl>
+            </li>
+          </ul>
+        </section>
+
+        <!--
+          SEO: how a job goes, as a numbered list in the order it happens. Search engines and AI answers
+          read an ordered list as a sequence, which is what "how does it work" questions need.
+        -->
+        <section class="chapter how" id="how" data-shot="shot-how" aria-labelledby="how-heading">
+          <figure class="shot" id="shot-how" style="--focus: 52% 50%">
+            <picture>
+              <source type="image/avif" srcset="assets/img/roof-inspection-768.avif 768w, assets/img/roof-inspection-1536.avif 1536w" sizes="(min-width: 1024px) 50vw, 100vw">
+              <source type="image/webp" srcset="assets/img/roof-inspection-768.webp 768w, assets/img/roof-inspection-1536.webp 1536w" sizes="(min-width: 1024px) 50vw, 100vw">
+              <img src="assets/img/roof-inspection-1536.webp" width="1536" height="1024" alt="A roofer in a harness on a roof ladder, checking old clay tiles beside a chimney, with fields and hills behind" loading="lazy" decoding="async">
+            </picture>
+            <figcaption class="ticket">
+              <span class="ticket__work">Free survey of a tiled roof</span>
+              <span class="ticket__when"><time datetime="2026-11">November 2026</time></span>
+              <span class="ticket__where">Mill Lane, Little Averham</span>
+              <span class="ticket__days">40 minutes on site</span>
+            </figcaption>
+          </figure>
+
+          <div class="chapter__head">
+            <h2 class="h2" id="how-heading">How a job goes</h2>
+            <p>The same five steps, whether it is one slipped slate or a whole new roof.</p>
+          </div>
+
+          <ol class="steps" role="list">
+            <li>
+              <h3 class="h3">A free survey</h3>
+              <p>Colin or Jamie comes out, goes up and checks the whole roof, usually within three working days of your call. You get photos of what we found.</p>
+            </li>
+            <li>
+              <h3 class="h3">A written quote</h3>
+              <p>One fixed price in writing, with the work listed line by line. It is the price you pay, and nothing is added without your say-so.</p>
+            </li>
+            <li>
+              <h3 class="h3">A booked date</h3>
+              <p>We give you a start date and the number of days we will be on site, and book any scaffold. Your neighbours get a note the week before.</p>
+            </li>
+            <li>
+              <h3 class="h3">The work</h3>
+              <p>Our own roofers do the job and Jamie runs it. If we find something hidden, such as rotten timber, we stop, send you photos and agree the cost before we carry on.</p>
+            </li>
+            <li>
+              <h3 class="h3">The guarantee</h3>
+              <p>When the roof is done, Jamie walks round it with you and you get the written guarantee: 10 years on a new roof, 2 years on a repair.</p>
+            </li>
+          </ol>
+        </section>
+
+        <!-- One photo from edge to edge of the screen, with a single line on it. -->
+        <figure class="breakout band" style="--focus: 50% 42%">
+          <picture>
+            <source type="image/avif" srcset="assets/img/wexcombe-street-768.avif 768w, assets/img/wexcombe-street-1536.avif 1536w" sizes="100vw">
+            <source type="image/webp" srcset="assets/img/wexcombe-street-768.webp 768w, assets/img/wexcombe-street-1536.webp 1536w" sizes="100vw">
+            <img src="assets/img/wexcombe-street-1536.webp" width="1536" height="1024" alt="A street of red brick terraced houses and timber-framed cottages in Wexcombe, with slate roofs, tall chimneys and a church tower at the far end" loading="lazy" decoding="async">
+          </picture>
+          <figcaption class="band__line">
+            <span class="band__text">Since 1998, on the roofs of streets like this one.</span>
+            <span class="band__where">Sheep Street, Wexcombe</span>
+          </figcaption>
+        </figure>
+
+        <!--
+          SEO: the Google rating and real quotes, with a name, a town, the job and the month, written
+          into the page. They are not marked up as review data: see the note beside the structured data.
+          This section asks the stage for the next photo while it covers it, so the change is never seen.
+        -->
+        <section class="breakout reviews" id="reviews" data-shot="shot-areas" aria-labelledby="reviews-heading">
+          <div class="reviews__head">
+            <h2 class="h2" id="reviews-heading">Rated 4.9 out of 5 from 318 Google reviews</h2>
+            <p>Three of them, as they were written. <a class="link" href="reviews.html">Read more reviews</a></p>
+          </div>
+
+          <div class="reviews__list">
+            <figure class="review">
+              <blockquote><p>They re-roofed our terrace in eight days and swept the street every evening before they left. The bill was the quote, to the pound.</p></blockquote>
+              <figcaption><span class="review__name">Raj P., Hartlemere</span><span class="review__job">New slate roof, <time datetime="2026-09">September 2026</time></span></figcaption>
+            </figure>
+            <figure class="review">
+              <blockquote><p>Jamie came out the morning after the storm, found two slipped slates and sent me photos from the roof. It was fixed by lunchtime.</p></blockquote>
+              <figcaption><span class="review__name">Helen M., Wexcombe</span><span class="review__job">Roof repair, <time datetime="2026-11">November 2026</time></span></figcaption>
+            </figure>
+            <figure class="review">
+              <blockquote><p>Our chimney had leaked for two winters. Colin showed me the split lead on his phone and quoted the same afternoon. It has been dry ever since.</p></blockquote>
+              <figcaption><span class="review__name">Dennis W., Stoke Farley</span><span class="review__job">Chimney repair, <time datetime="2026-07">July 2026</time></span></figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <!--
+          Local: every town the firm covers, nearest first, each one a link to its own page with "roofers
+          in" and the town in the link text. That is the phrase people type, and these links are how the
+          area pages get found.
+        -->
+        <section class="chapter areas" id="areas" data-shot="shot-areas" aria-labelledby="areas-heading">
+          <figure class="shot" id="shot-areas" style="--focus: 55% 50%">
+            <picture>
+              <source type="image/avif" srcset="assets/img/van-outside-768.avif 768w, assets/img/van-outside-1536.avif 1536w" sizes="(min-width: 1024px) 50vw, 100vw">
+              <source type="image/webp" srcset="assets/img/van-outside-768.webp 768w, assets/img/van-outside-1536.webp 1536w" sizes="(min-width: 1024px) 50vw, 100vw">
+              <img src="assets/img/van-outside-1536.webp" width="1536" height="1024" alt="A white van with ladders on the roof parked outside a brick house with scaffolding up for roof work" loading="lazy" decoding="async">
+            </picture>
+            <figcaption class="ticket">
+              <span class="ticket__work">Scaffold up for a re-roof</span>
+              <span class="ticket__when"><time datetime="2026-04">April 2026</time></span>
+              <span class="ticket__where">Station Road, Brindle Heath</span>
+              <span class="ticket__days">7 days on site</span>
+            </figcaption>
+          </figure>
+
+          <div class="chapter__head">
+            <h2 class="h2" id="areas-heading">Areas we cover</h2>
+            <p>We work in Hartlemere and the towns within about 15 miles of our yard on Kiln Lane. Each town has its own page, with the roofs we see there and the jobs we have done.</p>
+          </div>
+
+          <div class="areas__body">
+            <div>
+              <ul class="towns" role="list">
+                <li><span class="towns__home"><span class="towns__pre">Our yard is in</span> <span class="towns__name">Hartlemere</span></span> <span class="towns__miles">Kiln Lane</span></li>
+                <li><a href="roofers-stoke-farley.html"><span class="towns__pre">Roofers in</span> <span class="towns__name">Stoke Farley</span></a> <span class="towns__miles">4 miles</span></li>
+                <li><a href="roofers-wexcombe.html"><span class="towns__pre">Roofers in</span> <span class="towns__name">Wexcombe</span></a> <span class="towns__miles">6 miles</span></li>
+                <li><a href="roofers-penhallow-green.html"><span class="towns__pre">Roofers in</span> <span class="towns__name">Penhallow Green</span></a> <span class="towns__miles">8 miles</span></li>
+                <li><a href="roofers-little-averham.html"><span class="towns__pre">Roofers in</span> <span class="towns__name">Little Averham</span></a> <span class="towns__miles">9 miles</span></li>
+                <li><a href="roofers-brindle-heath.html"><span class="towns__pre">Roofers in</span> <span class="towns__name">Brindle Heath</span></a> <span class="towns__miles">11 miles</span></li>
+                <li><a href="roofers-coldmarsh.html"><span class="towns__pre">Roofers in</span> <span class="towns__name">Coldmarsh</span></a> <span class="towns__miles">13 miles</span></li>
+                <li><a href="roofers-otterby.html"><span class="towns__pre">Roofers in</span> <span class="towns__name">Otterby</span></a> <span class="towns__miles">14 miles</span></li>
+              </ul>
+              <p class="areas__call">Between two of them, or just outside the ring? Call <a href="tel:+441632960456">01632 960 456</a> and we will tell you straight away whether we can come.</p>
+            </div>
+
+            <!--
+              Speed: the map is drawn in the page as a small SVG, so there is no map script to load and
+              nothing from another company's server. It is a sketch of distances, not real geography.
+            -->
+            <figure class="areas__map">
+              <svg class="map" viewBox="0 0 400 400" role="img" aria-labelledby="map-title map-desc">
+                <title id="map-title">Map of the area Hartlemere Roofing covers</title>
+                <desc id="map-desc">A line drawing with Hartlemere at the centre and rings at 5, 10 and 15 miles. Inside the outer ring are Stoke Farley, Wexcombe, Penhallow Green, Little Averham, Brindle Heath, Coldmarsh and Otterby.</desc>
+                <path class="map__cross" d="M200 12v376M12 200h376"/>
+                <circle class="map__ring" cx="200" cy="200" r="60"/>
+                <circle class="map__ring" cx="200" cy="200" r="120"/>
+                <circle class="map__ring map__ring--outer" cx="200" cy="200" r="180"/>
+                <g class="map__scale">
+                  <text x="205" y="275">5 miles</text>
+                  <text x="205" y="335">10 miles</text>
+                  <text x="205" y="395">15 miles</text>
+                </g>
+                <g class="map__town"><circle cx="183" cy="245" r="3.5"/><text x="191" y="250">Stoke Farley</text></g>
+                <g class="map__town"><circle cx="175" cy="132" r="3.5"/><text x="167" y="137" text-anchor="end">Wexcombe</text></g>
+                <g class="map__town"><circle cx="122" cy="255" r="3.5"/><text x="114" y="260" text-anchor="end">Penhallow Green</text></g>
+                <g class="map__town"><circle cx="96" cy="172" r="3.5"/><text x="96" y="160" text-anchor="middle">Little Averham</text></g>
+                <g class="map__town"><circle cx="245" cy="76" r="3.5"/><text x="253" y="81">Brindle Heath</text></g>
+                <g class="map__town"><circle cx="319" cy="301" r="3.5"/><text x="311" y="320" text-anchor="end">Coldmarsh</text></g>
+                <g class="map__town"><circle cx="362" cy="157" r="3.5"/><text x="353" y="162" text-anchor="end">Otterby</text></g>
+                <g class="map__home"><circle class="map__halo" cx="200" cy="200" r="11"/><circle cx="200" cy="200" r="5.5"/><text x="215" y="218">Hartlemere</text></g>
+              </svg>
+              <figcaption>The rings are 5, 10 and 15 miles from our yard in Hartlemere.</figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <!--
+          SEO: who stands behind the work, in full sentences, then the guarantee and the insurance as a
+          list of plain facts. When someone asks a search engine or an AI assistant about the firm,
+          this is the passage it draws on.
+        -->
+        <section class="chapter guarantee" id="guarantee" data-shot="shot-guarantee" aria-labelledby="guarantee-heading">
+          <figure class="shot shot--tall" id="shot-guarantee" style="--focus: 50% 70%">
+            <picture>
+              <source type="image/avif" srcset="assets/img/roofer-ridge-640.avif 640w, assets/img/roofer-ridge-1024.avif 1024w" sizes="(min-width: 1024px) 50vw, 100vw">
+              <source type="image/webp" srcset="assets/img/roofer-ridge-640.webp 640w, assets/img/roofer-ridge-1024.webp 1024w" sizes="(min-width: 1024px) 50vw, 100vw">
+              <img src="assets/img/roofer-ridge-1024.webp" width="1024" height="1536" alt="A roofer in a hi-vis vest bedding ridge tiles in mortar on a slate roof, with the church tower and rooftops of the town behind" loading="lazy" decoding="async">
+            </picture>
+            <figcaption class="ticket">
+              <span class="ticket__work">New ridge bedded in mortar</span>
+              <span class="ticket__when"><time datetime="2026-04">April 2026</time></span>
+              <span class="ticket__where">Church Street, Hartlemere</span>
+              <span class="ticket__days">1 day on site</span>
+            </figcaption>
+          </figure>
+
+          <div class="chapter__head">
+            <h2 class="h2" id="guarantee-heading">Our guarantee and insurance, in plain words</h2>
+            <p>Colin Ashdown founded Hartlemere Roofing in 1998 and still surveys and prices most roofs. His son, Jamie Ashdown, runs the jobs and signs every guarantee we give.</p>
+          </div>
+
+          <dl class="facts">
+            <div><dt>New roofs</dt><dd>A 10-year written guarantee on our workmanship and the materials we fit.</dd></div>
+            <div><dt>Repairs</dt><dd>A 2-year written guarantee on the repair we made.</dd></div>
+            <div><dt>If it fails</dt><dd>We come back and put it right at no charge.</dd></div>
+            <div><dt>Not covered</dt><dd>Damage from storms, or from other trades working on the roof.</dd></div>
+            <div><dt>Insurance</dt><dd>£5 million public liability, for your house and your neighbours’ while we work.</dd></div>
+            <div><dt>Who comes</dt><dd>Nine roofers, all employed by us. We do not use subcontractors.</dd></div>
+          </dl>
+
+          <!-- SEO: a link in the body copy to the page about the firm, with words that say where it goes. -->
+          <p class="guarantee__more"><a class="link" href="about.html">Read more about Colin, Jamie and the firm</a></p>
+        </section>
+
+        <!--
+          SEO: the questions people ask before they call, each answered in its first sentence.
+          Native <details>, so the text is in the HTML whether or not it is open. Matches the FAQ data above.
+        -->
+        <section class="chapter faq" id="questions" data-shot="shot-questions" aria-labelledby="faq-heading">
+          <figure class="shot" id="shot-questions" style="--focus: 40% 50%">
+            <picture>
+              <source type="image/avif" srcset="assets/img/repair-closeup-768.avif 768w, assets/img/repair-closeup-1536.avif 1536w" sizes="(min-width: 1024px) 50vw, 100vw">
+              <source type="image/webp" srcset="assets/img/repair-closeup-768.webp 768w, assets/img/repair-closeup-1536.webp 1536w" sizes="(min-width: 1024px) 50vw, 100vw">
+              <img src="assets/img/repair-closeup-1536.webp" width="1536" height="1024" alt="Gloved hands fixing a new slate in place with a copper clip on an old slate roof, with the rooftops of the town behind" loading="lazy" decoding="async">
+            </picture>
+            <figcaption class="ticket">
+              <span class="ticket__work">Cracked slate replaced</span>
+              <span class="ticket__when"><time datetime="2026-12">December 2026</time></span>
+              <span class="ticket__where">Market Street, Hartlemere</span>
+              <span class="ticket__days">2 hours on site</span>
+            </figcaption>
+          </figure>
+
+          <div class="chapter__head">
+            <h2 class="h2" id="faq-heading">Questions people ask us</h2>
+            <p>Each one answered in its first line.</p>
+          </div>
+
+          <div class="qa-list">
+            <details class="qa" open>
+              <summary><h3>How much does a new roof cost?</h3><span class="qa__icon" aria-hidden="true"></span></summary>
+              <div class="qa__body">
+                <p>A new roof for a three-bedroom semi usually costs £7,500 to £11,000. The price depends on the size of the roof, the slate or tile you choose and how much of the timber underneath needs replacing. Our <a href="how-much-does-a-new-roof-cost.html">guide to what a new roof costs</a> goes through each part of the price.</p>
+              </div>
+            </details>
+            <details class="qa">
+              <summary><h3>How quickly can you come out?</h3><span class="qa__icon" aria-hidden="true"></span></summary>
+              <div class="qa__body">
+                <p>For a leak or storm damage we aim to be with you the same day, and we answer the phone from 7am to 9pm every day. For work that can wait, we normally survey the roof within three working days of your call.</p>
+              </div>
+            </details>
+            <details class="qa">
+              <summary><h3>Is the quote free, and is the price fixed?</h3><span class="qa__icon" aria-hidden="true"></span></summary>
+              <div class="qa__body">
+                <p>Yes, the survey and the quote are free, and the price on the written quote is the price you pay. If we uncover something hidden once the roof is open, such as rotten timber, we stop, send you photos and agree any extra cost with you before we carry on.</p>
+              </div>
+            </details>
+            <details class="qa">
+              <summary><h3>What does the guarantee cover?</h3><span class="qa__icon" aria-hidden="true"></span></summary>
+              <div class="qa__body">
+                <p>The guarantee covers our workmanship and the materials we fit, for 10 years on a new roof and 2 years on a repair. If the work fails in that time, we come back and put it right at no charge. It is a written guarantee, and it does not cover damage from storms or from other trades working on the roof.</p>
+              </div>
+            </details>
+            <details class="qa">
+              <summary><h3>Which areas do you cover?</h3><span class="qa__icon" aria-hidden="true"></span></summary>
+              <div class="qa__body">
+                <p>We cover Hartlemere and the towns within about 15 miles: Stoke Farley, Wexcombe, Penhallow Green, Little Averham, Brindle Heath, Coldmarsh and Otterby. If you live between them or just beyond, call <a href="tel:+441632960456">01632 960 456</a> and we will tell you straight away whether we can come.</p>
+              </div>
+            </details>
+          </div>
+
+          <p class="faq__more">If yours is not here, call <a href="tel:+441632960456">01632 960 456</a> and ask. Colin or Jamie will answer it.</p>
+        </section>
+      </div>
+    </div>
+
+    <!--
+      Local: the quote form, and beside it the phone number, address, opening hours and email as real
+      text. They match the structured data at the top of the page, and should match everywhere else
+      the firm is listed, starting with its Google Business Profile.
+    -->
+    <section class="quote" id="quote" aria-labelledby="quote-heading">
+      <div class="quote__text">
+        <h2 class="h2" id="quote-heading">Get a free quote</h2>
+        <p>Tell us what is wrong and where the house is. We ring you back to book a free survey, and the written quote follows the visit.</p>
+
+        <div class="quote__reach">
+          <p><a class="phone" href="tel:+441632960456">01632 960 456</a></p>
+          <dl class="facts">
+            <div><dt>Email</dt><dd><a href="mailto:hello@hartlemereroofing.example">hello@hartlemereroofing.example</a></dd></div>
+            <div><dt>Address</dt><dd><address>Hartlemere Roofing<br>Unit 4, Kiln Lane Yard<br>Hartlemere, Shropshire</address></dd></div>
+          </dl>
+          <table class="hours">
+            <caption>Opening hours</caption>
+            <tbody>
+              <tr><th scope="row">Monday to Friday</th><td>7am to 6pm</td></tr>
+              <tr><th scope="row">Saturday</th><td>8am to 1pm</td></tr>
+              <tr><th scope="row">Sunday</th><td>Closed</td></tr>
+              <tr><th scope="row">Leaks and storm damage</th><td>7am to 9pm, every day</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="quote__form" data-callbar-hide>
+        <!-- Every field has a real label, and the right keyboard and autofill on a phone. Point the action at your own form handler. -->
+        <form class="form" action="#" method="post">
+          <div class="field">
+            <label for="quote-name">Your name</label>
+            <input id="quote-name" name="name" type="text" autocomplete="name" required>
+          </div>
+          <div class="field">
+            <label for="quote-phone">Phone number</label>
+            <input id="quote-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required>
+          </div>
+          <div class="field">
+            <label for="quote-email">Email <span class="field__hint">If you would rather</span></label>
+            <input id="quote-email" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false">
+          </div>
+          <div class="field">
+            <label for="quote-postcode">Postcode</label>
+            <input id="quote-postcode" name="postcode" type="text" autocomplete="postal-code" autocapitalize="characters" required>
+          </div>
+          <div class="field field--wide">
+            <label for="quote-service">What you need</label>
+            <select id="quote-service" name="service" required>
+              <option value="">Choose one</option>
+              <option>Roof repairs</option>
+              <option>New roofs</option>
+              <option>Flat roofs</option>
+              <option>Chimneys and leadwork</option>
+              <option>Gutters and fascias</option>
+              <option>Emergency roof repairs</option>
+            </select>
+          </div>
+          <div class="field field--wide">
+            <label for="quote-message">What is the problem? <span class="field__hint">You can leave this blank</span></label>
+            <textarea id="quote-message" name="message" rows="4"></textarea>
+          </div>
+          <div class="form__end">
+            <button class="button" type="submit">Send my request</button>
+            <p class="form__note">We use your details only to reply about your roof. <a href="privacy.html">Read our privacy notice</a></p>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- Local: the name, address and phone number again as text, the same on every page, with links to every service and every town. -->
+  <footer class="footer" id="footer">
+    <div class="footer__top">
+      <div class="footer__firm">
+        <a class="logo footer__logo" href="index.html" aria-label="Hartlemere Roofing home">
+          <svg class="logo__mark" viewBox="0 0 32 22" width="32" height="22" aria-hidden="true" focusable="false"><path d="M2 20 19 3"/><path class="logo__accent" d="M30 20 13 3"/></svg>
+          <span>Hartlemere Roofing</span>
+        </a>
+        <address>Unit 4, Kiln Lane Yard<br>Hartlemere, Shropshire</address>
+        <p><a class="footer__phone" href="tel:+441632960456">01632 960 456</a></p>
+        <p><a href="mailto:hello@hartlemereroofing.example">hello@hartlemereroofing.example</a></p>
+        <p class="footer__hours">Monday to Friday, 7am to 6pm. Saturday, 8am to 1pm. Leaks and storm damage, 7am to 9pm every day.</p>
+      </div>
+
+      <div class="footer__links" id="footer-links">
+        <nav aria-label="Roofing services">
+          <h2>Roofing services</h2>
+          <ul role="list">
+            <li><a href="roof-repairs.html">Roof repairs</a></li>
+            <li><a href="new-roofs.html">New roofs</a></li>
+            <li><a href="flat-roofs.html">Flat roofs</a></li>
+            <li><a href="chimneys-and-leadwork.html">Chimneys and leadwork</a></li>
+            <li><a href="gutters-and-fascias.html">Gutters and fascias</a></li>
+            <li><a href="emergency-roof-repairs.html">Emergency roof repairs</a></li>
+          </ul>
+        </nav>
+        <nav aria-label="Areas we cover">
+          <h2>Areas we cover</h2>
+          <ul role="list">
+            <li><a href="roofers-stoke-farley.html">Roofers in Stoke Farley</a></li>
+            <li><a href="roofers-wexcombe.html">Roofers in Wexcombe</a></li>
+            <li><a href="roofers-penhallow-green.html">Roofers in Penhallow Green</a></li>
+            <li><a href="roofers-little-averham.html">Roofers in Little Averham</a></li>
+            <li><a href="roofers-brindle-heath.html">Roofers in Brindle Heath</a></li>
+            <li><a href="roofers-coldmarsh.html">Roofers in Coldmarsh</a></li>
+            <li><a href="roofers-otterby.html">Roofers in Otterby</a></li>
+          </ul>
+        </nav>
+        <nav aria-label="The firm">
+          <h2>The firm</h2>
+          <ul role="list">
+            <li><a href="about.html">About us</a></li>
+            <li><a href="our-work.html">Our work</a></li>
+            <li><a href="reviews.html">Reviews</a></li>
+            <li><a href="guides.html">Roofing guides</a></li>
+            <li><a href="how-much-does-a-new-roof-cost.html">What a new roof costs</a></li>
+            <li><a href="contact.html">Contact us</a></li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+
+    <div class="footer__legal">
+      <p>© 2026 Hartlemere Roofing. A family roofing firm in Hartlemere, Shropshire, since 1998.</p>
+      <ul role="list">
+        <li><a href="privacy.html">Privacy</a></li>
+        <li><a href="terms.html">Terms</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <!-- Local: on a phone, calling and asking for a quote stay one tap away at the bottom of the screen. -->
+  <div class="callbar sticky-buy" data-callbar>
+    <a class="button button--line" href="tel:+441632960456">Call <span class="visually-hidden">01632 960 456</span></a>
+    <a class="button" href="#quote">Free quote</a>
+  </div>
+
+  <!-- Speed: one small script, loaded after the page has been read. The page works without it. -->
+  <script src="assets/js/site.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,394 @@
+/* ==========================================================================
+   Hartlemere Roofing: the guide to what a new roof costs. Loaded after site.css.
+
+   On the other pages the left half of the split screen is a photo. Here it is
+   a tool: the estimator sits on paper on the left and stays in view while the
+   guide scrolls past on the right. On a phone it comes straight after the
+   short version, and everything else follows in one column.
+
+   1. The two columns
+   2. The opening: heading, answer, short version, byline
+   3. The estimator
+   4. Contents
+   5. The price table
+   6. What changes the price
+   7. The worked example
+   8. Checklist, tips and author
+   9. Motion
+   10. Small screens
+   ========================================================================== */
+
+/* 1. The two columns ------------------------------------------------------- */
+
+/* Keeps a short phrase such as "re-roof," from breaking at its hyphen. */
+.nowrap { white-space: nowrap; }
+
+/*
+  In the HTML the order is: the opening, the estimator, the rest of the guide. On a wide screen a grid
+  puts the estimator in the left half, beside both the opening and the guide, and the other two in the
+  right half. The halves line up with the split on the other pages and with the quote form below.
+*/
+.guide-intro { padding: 2.25rem var(--gutter) 2.75rem; }
+.est {
+  padding: var(--chapter) var(--gutter);
+  border-block: 1px solid var(--line);
+  background: var(--paper);
+}
+.guide-body { min-width: 0; }
+/* A reading page: the sections sit a little closer together than on the home page. */
+.guide-body { --chapter: clamp(3.5rem, 2.4rem + 3.2vw, 5.75rem); }
+
+/* The first section of the guide gets the same hairline above it as the ones after it. */
+.contents + .chapter::before { content: ""; position: absolute; top: 0; left: 0; right: 0; border-top: 1px solid var(--line); }
+
+/* Photos in the guide run edge to edge of their column, with the job ticket as a strip underneath. */
+.guide-body .shot { margin-inline: calc(-1 * var(--flow-pad)); background: var(--limestone); }
+.guide-body .shot > picture { aspect-ratio: 3 / 2; background: var(--photo); }
+
+@media (min-width: 1024px) {
+  .guide-split {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+  }
+  .guide-intro { grid-column: 2; grid-row: 1; padding: clamp(2rem, 0.5rem + 4.5vh, 3.75rem) var(--flow-pad) clamp(2.75rem, 6vh, 4.5rem); }
+  .guide-body { grid-column: 2; grid-row: 2; }
+  .est {
+    grid-column: 1; grid-row: 1 / span 2;
+    padding: clamp(2rem, 0.5rem + 4.5vh, 3.75rem) var(--flow-pad) 3rem var(--gutter);
+    border-block: 0;
+    border-right: 1px solid var(--line);
+  }
+}
+
+/*
+  The estimator stays in view while the guide scrolls, on screens tall enough to show all of it.
+  On a shorter screen it simply sits at the top of its column. The narrower the column, the taller
+  the estimator, so the narrower screens need more height.
+*/
+@media (min-width: 1360px) and (min-height: 768px), (min-width: 1280px) and (min-height: 790px), (min-width: 1024px) and (min-height: 900px) {
+  .est__tool { position: sticky; top: calc(var(--header-h) + 1rem); }
+}
+
+/* 2. The opening ----------------------------------------------------------- */
+
+.guide-intro .breadcrumb { margin-bottom: clamp(1.5rem, 1rem + 1.5vh, 2.25rem); }
+.guide-intro__title { max-width: 12em; font-size: clamp(2rem, 1.25rem + 2vw, 3.05rem); }
+.guide-intro__answer { max-width: 36rem; margin-top: clamp(1.25rem, 1rem + 1vh, 1.75rem); font-size: 1.12em; line-height: 1.55; }
+/* The range is the key figure, so it takes the plum. */
+.guide-intro__answer strong { color: var(--plum); font-weight: 500; white-space: nowrap; }
+
+/* The short version: five plain lines between hairlines, never "TL;DR". */
+.short { max-width: 36rem; margin-top: clamp(1.75rem, 1.25rem + 1.5vh, 2.5rem); }
+.short__title {
+  margin-bottom: 0.7rem;
+  font-family: var(--font-head); font-stretch: var(--wide); font-weight: 700;
+  font-size: 1.08rem; line-height: 1.3; letter-spacing: -0.012em;
+}
+.short__list { border-top: 1px solid var(--ink); }
+.short__list li { padding: 0.62rem 0 0.66rem; border-bottom: 1px solid var(--line); line-height: 1.45; }
+
+/* Who wrote it, who checked it and when: four short facts in two columns. */
+.byline {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 1.5rem;
+  max-width: 36rem; margin-top: clamp(1.5rem, 1rem + 1.5vh, 2.25rem);
+  font-size: 0.95rem; line-height: 1.4;
+}
+.byline > div { padding: 0.6rem 0 0.65rem; border-top: 1px solid var(--line); }
+.byline > div:nth-last-child(-n + 2) { border-bottom: 1px solid var(--line); }
+.byline dt { font-family: var(--font-head); font-stretch: var(--narrow); font-weight: 500; font-size: 0.95rem; color: var(--lead-text); }
+.byline a { font-weight: 500; }
+
+/* 3. The estimator --------------------------------------------------------- */
+
+.est__title { font-size: clamp(1.45rem, 1.1rem + 0.9vw, 1.85rem); }
+.est__head p { max-width: 30rem; margin-top: 0.7rem; color: var(--lead-text); }
+.est__tool { margin-top: clamp(1.5rem, 1rem + 1.5vh, 2rem); }
+
+/*
+  The five questions. Each is a set of radio buttons drawn as a row of joined buttons, so the
+  keyboard works as it does with any radio buttons: Tab to the question, arrow keys to the answer.
+*/
+.est__choices {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.05rem 1.25rem;
+  grid-template-areas: "type type" "roof storeys" "chimneys extras";
+}
+.pick--type { grid-area: type; }
+.pick--roof { grid-area: roof; }
+.pick--storeys { grid-area: storeys; }
+.pick--chimneys { grid-area: chimneys; }
+.pick--extras { grid-area: extras; }
+
+/* The float lets the legend sit above the buttons like any label. */
+.pick__legend {
+  float: left; width: 100%; padding: 0; margin-bottom: 0.45rem;
+  font-family: var(--font-head); font-stretch: var(--narrow); font-weight: 500;
+  font-size: 0.98rem; line-height: 1.3; color: var(--lead-text);
+}
+.pick__options { clear: both; display: flex; }
+.pick__option { position: relative; display: flex; flex: 1 1 auto; }
+.pick__option > span {
+  flex: 1; display: flex; align-items: center; justify-content: center;
+  min-height: 2.75rem; padding: 0.45rem 0.8rem;
+  border: 1px solid var(--field-edge); border-left-width: 0;
+  font-size: 0.97rem; font-weight: 500; line-height: 1.2; text-align: center; white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.pick__option:first-child > span { border-left-width: 1px; border-radius: var(--radius) 0 0 var(--radius); }
+.pick__option:last-child > span { border-radius: 0 var(--radius) var(--radius) 0; }
+.pick__option:only-child > span { border-radius: var(--radius); }
+
+/* The real radio button lies over its label, unseen, so it takes the click, the tap and the focus. */
+.pick__option input {
+  position: absolute; inset: 0; z-index: 1;
+  width: 100%; height: 100%; margin: 0;
+  opacity: 0; cursor: pointer;
+}
+.pick__option input:hover + span { background: var(--limestone); }
+.pick__option input:checked + span { border-color: var(--plum); background: var(--plum); color: var(--paper); }
+/* The answer before a chosen one gives up its right edge to the plum. */
+.pick__option + .pick__option input:checked + span { box-shadow: -1px 0 0 var(--plum); }
+.pick__option input:focus-visible + span { position: relative; z-index: 2; outline: 2px solid var(--plum); outline-offset: 2px; }
+
+/* The one tick box: a drawn square that fills with a tick when chosen. */
+.pick__option--check > span { justify-content: flex-start; gap: 0.7rem; padding-inline: 0.85rem 1.1rem; text-align: left; }
+.pick__option--check > span::before {
+  content: ""; flex: none; width: 1.1rem; height: 1.1rem;
+  border: 1.5px solid currentColor; border-radius: 2px;
+}
+.pick__option--check input:checked + span::before {
+  border-color: var(--paper);
+  background: var(--paper) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.2 8.4l3.1 3 6.5-6.8' fill='none' stroke='%235a3f5e' stroke-width='2.2'/%3E%3C/svg%3E") center / 85% no-repeat;
+}
+
+/* The answer. Without the script it points to the price table; with it, the total and the working show. */
+.est__result { margin-top: 1.4rem; padding-top: 1.2rem; border-top: 1px solid var(--ink); }
+.est__live { display: none; }
+.est.is-live .est__live { display: block; }
+.est.is-live .est__nojs { display: none; }
+
+.est__label { font-family: var(--font-head); font-stretch: var(--narrow); font-weight: 500; font-size: 1.02rem; line-height: 1.35; color: var(--lead-text); }
+.est__nojs .est__label { color: var(--ink); font-size: 1.12rem; }
+.est__nojs p + p { max-width: 32rem; margin-top: 0.45rem; color: var(--lead-text); }
+.est__nojs a { color: var(--ink); font-weight: 500; }
+
+/* The total is the key figure on the page: large, plum and in the heading face. */
+.est__total {
+  margin-top: 0.3rem;
+  font-family: var(--font-head); font-stretch: var(--wide); font-weight: 700;
+  font-size: clamp(1.75rem, 1.05rem + 1.65vw, 2.7rem); line-height: 1.05; letter-spacing: -0.03em;
+  color: var(--plum); font-variant-numeric: tabular-nums;
+}
+.est__small { margin-top: 0.45rem; font-size: 0.9rem; color: var(--lead-text); }
+
+/*
+  The ruler: where the price sits between £5,000 and £21,000, the span of every roof in the table.
+  A small mark for every £1,000, and the price as a plum bar. The script sets where the bar starts
+  and how wide it is.
+*/
+.ruler { margin-top: 1rem; }
+.ruler__track {
+  position: relative; height: 0.8rem;
+  border-bottom: 1px solid var(--ink);
+  background: repeating-linear-gradient(90deg, var(--lead) 0 1px, transparent 1px calc(100% / 16)) left bottom / calc(100% + 1px) 5px no-repeat;
+}
+.ruler__band { position: absolute; bottom: -1px; left: 0; width: 0; height: 0.8rem; background: var(--plum); }
+.ruler__marks { position: relative; height: 1.35rem; margin-top: 0.3rem; }
+.ruler__marks li {
+  position: absolute; top: 0; left: var(--at);
+  font-family: var(--font-head); font-stretch: var(--narrow); font-weight: 500; font-size: 0.86rem;
+  color: var(--lead-text); white-space: nowrap; transform: translateX(-50%);
+}
+.ruler__marks li:first-child { transform: none; }
+
+/* How the price is made up: a small table, the part on the left and its cost on the right. */
+.working { width: 100%; margin-top: 0.9rem; font-size: 0.93rem; line-height: 1.35; }
+.working th, .working td { padding: 0.36rem 0; border-top: 1px solid var(--line); font-weight: 400; text-align: left; vertical-align: baseline; }
+.working tr:last-child > * { border-bottom: 1px solid var(--line); }
+.working td {
+  padding-left: 1rem; text-align: right; white-space: nowrap;
+  font-family: var(--font-head); font-stretch: var(--narrow); font-weight: 500; font-size: 1rem; font-variant-numeric: tabular-nums;
+}
+.working__none > * { color: var(--lead-text); }
+
+.est__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.25rem; margin-top: 1.2rem; }
+.est__call { font-weight: 500; white-space: nowrap; }
+
+/* 4. Contents -------------------------------------------------------------- */
+
+.contents { padding: 0 var(--flow-pad) clamp(3rem, 2.4rem + 2.5vw, 5rem); }
+.contents__title { margin-bottom: 0.7rem; font-family: var(--font-head); font-stretch: var(--narrow); font-weight: 500; font-size: 1.02rem; color: var(--lead-text); }
+.contents__list { max-width: 36rem; border-top: 1px solid var(--line); }
+.contents__list a {
+  display: block; padding: 0.68rem 0 0.7rem;
+  border-bottom: 1px solid var(--line);
+  font-weight: 500; line-height: 1.35; text-decoration: none;
+}
+.contents__list a:hover { text-decoration: underline; }
+
+/* 5. The price table ------------------------------------------------------- */
+
+.prices .chapter__head { max-width: 36rem; }
+.prices__caption { margin-bottom: 0.8rem; font-family: var(--font-head); font-stretch: var(--narrow); font-weight: 500; font-size: 1.02rem; line-height: 1.35; color: var(--lead-text); }
+.prices__table { min-width: 30rem; font-size: 0.94em; }
+.prices__table th, .prices__table td { padding: 0.72rem 0.65rem 0.72rem 0.5rem; }
+.prices__table thead th { vertical-align: bottom; line-height: 1.3; }
+.prices__table td, .prices__table tbody th { white-space: nowrap; }
+/* The house type heads each group of three rows. */
+.prices__table .prices__group th {
+  padding-top: 1.35rem; padding-bottom: 0.45rem;
+  font-family: var(--font-head); font-stretch: var(--wide); font-weight: 700;
+  font-size: 0.98rem; letter-spacing: -0.01em;
+}
+.prices__more { max-width: 36rem; margin-top: 1.1rem; }
+.prices__mark { margin-top: 0.6rem; font-size: 0.93rem; color: var(--lead-text); }
+
+/*
+  The row that matches the estimator is marked, by CSS alone, so it works without the script:
+  a paper fill and a plum edge on the row, and the chosen roof (and fascias, if ticked) in plum.
+*/
+.guide:has(#type-terraced:checked):has(#st-1:checked) tr[data-type="terraced"][data-storeys="1"],
+.guide:has(#type-terraced:checked):has(#st-2:checked) tr[data-type="terraced"][data-storeys="2"],
+.guide:has(#type-terraced:checked):has(#st-3:checked) tr[data-type="terraced"][data-storeys="3"],
+.guide:has(#type-semi:checked):has(#st-1:checked) tr[data-type="semi"][data-storeys="1"],
+.guide:has(#type-semi:checked):has(#st-2:checked) tr[data-type="semi"][data-storeys="2"],
+.guide:has(#type-semi:checked):has(#st-3:checked) tr[data-type="semi"][data-storeys="3"],
+.guide:has(#type-detached:checked):has(#st-1:checked) tr[data-type="detached"][data-storeys="1"],
+.guide:has(#type-detached:checked):has(#st-2:checked) tr[data-type="detached"][data-storeys="2"],
+.guide:has(#type-detached:checked):has(#st-3:checked) tr[data-type="detached"][data-storeys="3"] {
+  background: var(--paper);
+  box-shadow: inset 3px 0 0 var(--plum);
+}
+.guide:has(#roof-tile:checked) .prices__table [data-roof="tile"],
+.guide:has(#roof-slate:checked) .prices__table [data-roof="slate"],
+.guide:has(#fascias:checked):has(#type-terraced:checked) .prices__more [data-for="terraced"],
+.guide:has(#fascias:checked):has(#type-semi:checked) .prices__more [data-for="semi"],
+.guide:has(#fascias:checked):has(#type-detached:checked) .prices__more [data-for="detached"] { color: var(--plum); font-weight: 500; }
+
+/* 6. What changes the price ------------------------------------------------ */
+
+/* Six things, each with the figure it adds on the right, like the rows of prices on the home page. */
+.factors { border-top: 1px solid var(--line); }
+.factor {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: 0.35rem 1.5rem;
+  padding: 1.15rem 0 1.2rem;
+  border-bottom: 1px solid var(--line);
+}
+.factor dt { font-family: var(--font-head); font-stretch: var(--wide); font-weight: 700; font-size: clamp(1.02rem, 0.98rem + 0.2vw, 1.12rem); line-height: 1.25; letter-spacing: -0.012em; }
+.factor__figure {
+  grid-column: 2; grid-row: 1;
+  font-family: var(--font-head); font-stretch: var(--narrow); font-weight: 600;
+  font-size: 1.06rem; color: var(--plum); white-space: nowrap; font-variant-numeric: tabular-nums;
+}
+.factor__about { grid-column: 1 / -1; max-width: var(--measure); color: var(--lead-text); }
+.factor__about a { color: var(--ink); }
+
+/* 7. The worked example ---------------------------------------------------- */
+
+.example .chapter__head { margin-bottom: 1.25rem; }
+
+/* The quote as it was written: a sheet of paper with the firm at the top and the sums at the foot. */
+.sheet {
+  max-width: 36rem; margin-top: clamp(2rem, 1.6rem + 1.5vw, 2.75rem);
+  padding: 1.5rem 1.6rem 1.35rem;
+  border: 1px solid var(--line);
+  background: var(--paper);
+}
+.sheet__firm {
+  display: flex; align-items: center; gap: 0.6rem;
+  font-family: var(--font-head); font-stretch: var(--wide); font-weight: 700; font-size: 0.92rem; letter-spacing: -0.015em;
+}
+.sheet__firm .logo__mark { width: 1.7rem; }
+.sheet__title { margin-top: 1.2rem; }
+.sheet__for, .sheet__date { font-family: var(--font-head); font-stretch: var(--narrow); font-weight: 500; font-size: 1rem; line-height: 1.4; }
+.sheet__for { margin-top: 0.3rem; }
+.sheet__date { color: var(--lead-text); }
+.sheet .table-wrap { margin-top: 1.1rem; }
+.sheet__table { width: 100%; font-size: 0.95rem; line-height: 1.4; }
+.sheet__table th, .sheet__table td { padding: 0.55rem 0; border-bottom: 1px solid var(--line); font-weight: 400; text-align: left; vertical-align: baseline; }
+.sheet__table td {
+  padding-left: 1.25rem; text-align: right; white-space: nowrap;
+  font-family: var(--font-head); font-stretch: var(--narrow); font-weight: 500; font-size: 1.04rem; font-variant-numeric: tabular-nums;
+}
+.sheet__table thead th { padding-top: 0; border-bottom-color: var(--ink); font-family: var(--font-head); font-stretch: var(--narrow); font-weight: 500; font-size: 0.95rem; color: var(--lead-text); }
+.sheet__table thead th:last-child { text-align: right; }
+.sheet__sums tr:first-child > * { border-top: 1px solid var(--ink); }
+.sheet__quoted > * { font-weight: 500; }
+.sheet__quoted td { color: var(--plum); font-weight: 600; font-size: 1.15rem; }
+.sheet__after > * { color: var(--lead-text); }
+.sheet__final > * { border-bottom: 0; color: var(--ink); font-weight: 500; }
+.sheet__final td { color: var(--ink); font-weight: 600; font-size: 1.15rem; }
+
+/* 8. Checklist, tips and author -------------------------------------------- */
+
+/* The checklist: the moss ticks from the home page, one item to a line, with hairlines between. */
+.checklist__list { gap: 0; max-width: 36rem; border-top: 1px solid var(--line); }
+.checklist__list li { padding: 0.75rem 0 0.78rem 1.75rem; border-bottom: 1px solid var(--line); line-height: 1.45; }
+.checklist__list li::before { top: calc(0.75rem + 0.32em); }
+
+.tips { max-width: 36rem; border-top: 1px solid var(--line); }
+.tips li { padding: 1.2rem 0 1.3rem; border-bottom: 1px solid var(--line); }
+.tips p { margin-top: 0.4rem; color: var(--lead-text); }
+.tips p a { color: var(--ink); }
+
+.questions .chapter__head p a { white-space: nowrap; }
+.questions .qa summary h3 { text-wrap: balance; }
+
+.author__head { display: flex; align-items: center; gap: 1rem; }
+/* Initials in a square, in place of a photo. */
+.author__mark {
+  flex: none; display: grid; place-items: center; width: 3.25rem; height: 3.25rem;
+  border: 1.5px solid var(--ink);
+  font-family: var(--font-head); font-stretch: var(--wide); font-weight: 700; font-size: 0.95rem; letter-spacing: -0.01em;
+}
+.author__name { font-family: var(--font-head); font-stretch: var(--wide); font-weight: 700; font-size: 1.15rem; line-height: 1.25; letter-spacing: -0.012em; }
+.author__role { font-family: var(--font-head); font-stretch: var(--narrow); font-weight: 500; font-size: 1rem; color: var(--lead-text); }
+.author__text { max-width: var(--measure); margin-top: 1.25rem; }
+.author__text p + p { margin-top: 0.9rem; }
+
+/* 9. Motion ---------------------------------------------------------------- */
+
+/* The plum bar slides to the new price. With reduced motion asked for, it moves in one step. */
+@media (prefers-reduced-motion: no-preference) {
+  .ruler__band { transition: left 0.35s ease, width 0.35s ease; }
+  .pick__option > span { transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease; }
+}
+
+/* 10. Small screens -------------------------------------------------------- */
+
+/* Narrower split screens: the roof answers need the full width of the column. */
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .est__choices { grid-template-areas: "type type" "roof roof" "storeys chimneys" "extras extras"; }
+}
+
+/* Below the split, the contents follow the estimator band, so they need space above them. */
+@media (max-width: 1023px) {
+  .contents { padding-top: var(--chapter); }
+}
+
+/* Tablets: no split. The estimator is a band across the page, the questions on the left and the price on the right. */
+@media (min-width: 700px) and (max-width: 1023px) {
+  .est__tool { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 clamp(2rem, 5vw, 3.5rem); align-items: start; }
+  .est__choices { grid-template-columns: minmax(0, 1fr); grid-template-areas: "type" "roof" "storeys" "chimneys" "extras"; }
+  .est__result { margin-top: 0; }
+}
+
+@media (max-width: 699px) {
+  .guide-intro { padding-top: 1.5rem; }
+  .guide-intro__answer { font-size: 1.05em; }
+  .byline { grid-template-columns: minmax(0, 1fr); }
+  .byline > div { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); gap: 1rem; }
+  .byline > div:nth-last-child(-n + 2) { border-bottom: 0; }
+  .byline > div:last-child { border-bottom: 1px solid var(--line); }
+
+  .est__choices { grid-template-areas: "type type" "roof roof" "storeys chimneys" "extras extras"; gap: 1rem 0.9rem; }
+  .pick__option > span { padding-inline: 0.5rem; font-size: 0.95rem; }
+  .est__actions .button { flex: 1 1 100%; }
+
+  .contents { padding-bottom: 0; }
+
+  .factor { grid-template-columns: minmax(0, 1fr); }
+  .factor__figure { grid-column: 1; grid-row: auto; }
+
+  .sheet { margin-inline: calc(-1 * var(--gutter)); padding: 1.25rem var(--gutter) 1.1rem; border-inline: 0; }
+}
